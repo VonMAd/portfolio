@@ -289,12 +289,23 @@
     margin-bottom: 6px;
   }
   .work-card p {
-    font-size: 13.8px;
+    font-size: 13.5px;
     color: var(--ink-2);
     line-height: 1.55;
     text-align: justify;
-    flex: 1;
   }
+  .prob-line {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    text-align: justify;
+    background: var(--paper);
+    border-left: 2px solid var(--ink);
+    padding: 7px 10px;
+    margin: 6px 0 9px;
+  }
+  .prob-line strong, .sol-line strong { color: var(--ink); font-weight: 600; }
+  .sol-line { flex: 1; }
   .card-foot {
     margin-top: 12px;
     padding-top: 10px;
@@ -696,7 +707,8 @@
           <div class="work-body">
             <div class="work-meta mono"><span>Lean Six Sigma Green Belt</span><span>May 2026</span></div>
             <h3>DMAIC Onboarding Cycle-Time Case Study</h3>
-            <p>Analyzed 500 delay records using Pareto charts, Ishikawa diagrams, and 5-Whys to isolate top root causes (20.2% late IT setup) and design a control plan reducing cycle time from 28 to 20 days.</p>
+            <div class="prob-line"><strong>Problem:</strong> A sample HR onboarding workflow averaged 28 days against a 20-day target, wasting ~200 workdays per month.</div>
+            <p class="sol-line"><strong>Solution:</strong> Analyzed 500 delay records using Pareto charts, Ishikawa diagrams, and 5-Whys to isolate top root causes (20.2% late IT setup) and design a control plan reducing cycle time from 28 to 20 days.</p>
           </div>
         </div>
       </div>
@@ -730,8 +742,11 @@
       <div class="citation-line">
         <strong>Alfonso, J. N. L., Madjos, V. H. R. B., et al. (2026).</strong> <em>Design and Performance Analysis of an Asymmetrical Propeller for Noise Reduction.</em> International Journal of Multidisciplinary Research and Publications (IJMRAP), Vol. 9, Issue 1, June 2026. Formally cited in <strong>NASA/TM&ndash;20260008368</strong> (<em>&ldquo;UAV Aeroacoustics Control: A Source-Receiver Analysis of Noise Reduction Technologies,&rdquo;</em> Sept. 2026). Presented at PARC 2025.
       </div>
+      <div class="prob-line" style="background:#ffffff; margin:0 0 14px; font-size:13.8px;">
+        <strong>Problem:</strong> Small multirotor drones generate sharp tonal buzzing noise because evenly spaced blades concentrate acoustic energy into a single blade-passing frequency; theoretical models rarely account for real-world desktop FDM surface roughness and dynamic imbalance.
+      </div>
       <p style="color:var(--ink-2); font-size:14.2px;">
-        Modeled four 228.6 mm NACA 4412 UAV propellers (180&deg; symmetrical baseline and 30&deg;, 60&deg;, 90&deg; asymmetrical sector angles) in Autodesk Fusion 360 with 1.6 mm minimum tip walls and embedded 5 g counterweight slots, manufactured in ASA via FDM on a Creality Ender 3 V3 KE, and executed 180 bench runs (2,000&ndash;4,000 RPM). Parametric analysis (t-tests, Levene&rsquo;s test, Cohen&rsquo;s d) showed the 90&deg; rotor achieved <strong>+8% lift per watt</strong> at 2,000 RPM (8.50 vs. 7.88 kg/kW), while the 180&deg; baseline stayed quietest across speeds (71.49 dBA at 2,000 RPM).
+        <strong>Solution &amp; Findings:</strong> Modeled four 228.6 mm NACA 4412 UAV propellers (180&deg; symmetrical baseline and 30&deg;, 60&deg;, 90&deg; asymmetrical sector angles) in Autodesk Fusion 360 with 1.6 mm minimum tip walls and embedded 5 g counterweight slots, manufactured in ASA via FDM on a Creality Ender 3 V3 KE, and executed 180 bench runs (2,000&ndash;4,000 RPM). Parametric analysis (t-tests, Levene&rsquo;s test, Cohen&rsquo;s d) showed the 90&deg; rotor achieved <strong>+8% lift per watt</strong> at 2,000 RPM (8.50 vs. 7.88 kg/kW), while the 180&deg; baseline stayed quietest across speeds (71.49 dBA at 2,000 RPM).
       </p>
 
       <figure style="margin-top:18px; border:1px solid var(--line); background:#fff; overflow:hidden;">
@@ -1060,9 +1075,10 @@
       <div class="work-body">
         <div class="work-meta mono"><span>${p.role}</span><span>${p.date}</span></div>
         <h3>${p.title}</h3>
-        <p>${p.desc}</p>
+        <div class="prob-line"><strong>Problem:</strong> ${p.prob}</div>
+        <p class="sol-line"><strong>Solution:</strong> ${p.desc}</p>
         <div class="card-foot">
-          <span class="mono">View Details</span>
+          <span class="mono">Full Case Study</span>
           ${p.url ? `<a href="${p.url}" target="_blank" onclick="event.stopPropagation()">Open Live App &rarr;</a>` : ""}
         </div>
       </div>
