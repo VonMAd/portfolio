@@ -492,26 +492,29 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(17, 17, 17, 0.32);
+    background: rgba(17, 17, 17, 0.24);
     color: #ffffff;
     border: none;
     outline: none;
-    border-radius: 50%;
-    backdrop-filter: blur(4px);
-    width: 40px;
-    height: 40px;
-    font-size: 22px;
-    line-height: 1;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 34px;
+    height: 64px;
     cursor: pointer;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     z-index: 5;
-    transition: background 0.15s ease, transform 0.15s ease;
+    transition: background 0.18s ease, transform 0.18s ease;
   }
-  .flip-nav:hover { background: rgba(17, 17, 17, 0.68); color: #ffffff; }
+  .flip-nav svg { width: 18px; height: 18px; transition: transform 0.18s ease; }
+  .flip-nav:hover { background: rgba(17, 17, 17, 0.58); }
+  .flip-nav.prev:hover svg { transform: translateX(-2px); }
+  .flip-nav.next:hover svg { transform: translateX(2px); }
   .flip-nav:focus { outline: none; }
-  .flip-nav.prev { left: 12px; }
-  .flip-nav.next { right: 12px; }
+  .flip-nav.prev { left: 10px; }
+  .flip-nav.next { right: 10px; }
   .flip-dots {
     display: flex;
     flex-wrap: wrap;
@@ -1072,9 +1075,9 @@
           </div>
         </div>
         <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab;">
-          <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page">&lsaquo;</button>
+          <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
           <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" decoding="async" style="transition:opacity 0.15s ease;">
-          <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page">&rsaquo;</button>
+          <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
         <div class="flip-dots mono" id="flip-dots"></div>
       </div>
@@ -1261,9 +1264,9 @@
       </div>
     </div>
     <div class="flipbook-stage" id="dm-stage" style="cursor:grab; padding:14px;">
-      <button type="button" class="flip-nav prev" id="dm-prev" aria-label="Previous page">&lsaquo;</button>
+      <button type="button" class="flip-nav prev" id="dm-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
       <img id="dm-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Document Preview" draggable="false" style="max-height:66vh; transition:opacity 0.15s ease;">
-      <button type="button" class="flip-nav next" id="dm-next" aria-label="Next page">&rsaquo;</button>
+      <button type="button" class="flip-nav next" id="dm-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
     <div class="flip-dots mono" id="dm-dots"></div>
   </div>
