@@ -163,13 +163,19 @@
     color: var(--muted);
     margin-bottom: 0;
   }
-  .intro p {
-    color: var(--ink-2);
-    font-size: 15.5px;
-    max-width: 820px;
+  .intro .hero-bio {
+    max-width: 780px;
     margin-bottom: 24px;
-    text-align: justify;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.62;
   }
+  .intro .hero-bio p {
+    margin-bottom: 10px;
+    max-width: none;
+    text-align: left;
+  }
+  .intro .hero-bio p:last-child { margin-bottom: 0; }
   .doc-links {
     display: flex;
     flex-wrap: wrap;
@@ -836,9 +842,12 @@
           <div class="intro-role">Licensed Aeronautical Engineer &middot; Aircraft &amp; Drone Design, MRO, 3D CAD &amp; Applied AI &middot; General Trias, Cavite, Philippines</div>
         </div>
       </div>
-      <p>
-        I am a Licensed Aeronautical Engineer (89.45% on the 2026 board exam), SolidWorks Model Mania Champion (1st of 20 universities), and co-author of a drone propeller study formally cited by NASA (<strong>NASA/TM&ndash;20260008368</strong>). I bring hands-on commercial aircraft maintenance experience from Lufthansa Technik Philippines alongside practical work in 3D CAD, 3D printing, local AI models, and offline web apps.
-      </p>
+      <div class="hero-bio">
+        <p>Licensed Aeronautical Engineer and 2026 AELE passer (89.45%) specializing in aircraft design, airworthiness compliance, and MRO operations.</p>
+        <p>I gained hands-on industry experience at Lufthansa Technik Philippines, supporting Material Management through ramp and Q/scan inspections, material calibration, and updating over 2,000 Safety Data Sheets.</p>
+        <p>On the design and R&amp;D side, I am a SolidWorks Model Mania 2024 Champion and co-authored a UAV propeller noise-reduction study formally cited in a 2026 NASA Technical Memorandum.</p>
+        <p>Certified in EASA Part M &amp; 21 and Lean Six Sigma Green Belt, with technical skills in 3D CAD, ANSYS, Python, and AI workflow automation.</p>
+      </div>
       <div class="doc-links">
         <button type="button" class="btn solid" data-doc-preview="resume">Resume</button>
         <button type="button" class="btn" data-doc-preview="cv">Curriculum Vitae</button>
