@@ -425,18 +425,40 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid var(--line);
-    width: 38px;
-    height: 38px;
-    font-size: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--line-strong);
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
     cursor: pointer;
     display: grid;
     place-items: center;
+    z-index: 5;
+    transition: background 0.15s, color 0.15s;
   }
-  .flip-nav:hover { border-color: var(--ink); }
+  .flip-nav:hover { background: var(--ink); color: #fff; }
   .flip-nav.prev { left: 12px; }
   .flip-nav.next { right: 12px; }
+  .flip-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .flip-dot {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-2);
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .flip-dot:hover { border-color: var(--ink); color: var(--ink); }
+  .flip-dot.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
 
   /* Tabs */
   .tabs {
@@ -710,12 +732,12 @@
       Licensed Aeronautical Engineer (AELE 2026, 89.45%), SolidWorks Model Mania Champion, and co-author of a UAV propeller aeroacoustics study published in <em>IJMRAP</em> and formally cited in <strong>NASA Technical Memorandum NASA/TM&ndash;20260008368</strong>. Experienced in commercial aircraft line maintenance and material management at Lufthansa Technik Philippines, alongside local LLM engineering and zero-backend web applications.
     </p>
     <div class="doc-links">
-      <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" class="btn solid" download>Resume</a>
-      <a href="downloads/Von_Harl_Rian_Madjos_CV_Harvard.pdf" class="btn" download>Curriculum Vitae</a>
-      <a href="downloads/Von_Harl_Rian_Madjos_Portfolio_2026.pdf" class="btn" download>PDF Portfolio</a>
+      <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" class="btn solid" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_Resume_Harvard.pdf">Resume</a>
+      <a href="downloads/Von_Harl_Rian_Madjos_CV_Harvard.pdf" class="btn" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_CV_Harvard.pdf">Curriculum Vitae</a>
+      <a href="downloads/Von_Harl_Rian_Madjos_Portfolio_2026.pdf" class="btn" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_Portfolio_2026.pdf">PDF Portfolio</a>
       <a href="mailto:vonharlrian.madjos@gmail.com" class="btn">Email</a>
-      <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" class="btn">LinkedIn</a>
-      <a href="https://github.com/VonMAd" target="_blank" class="btn">GitHub</a>
+      <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+      <a href="https://github.com/VonMAd" target="_blank" rel="noopener" class="btn">GitHub</a>
     </div>
 
     <div class="facts-strip">
@@ -834,17 +856,19 @@
       <div class="flipbook-wrap">
         <div class="flipbook-bar">
           <span class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Published Paper &mdash; Swipeable HD Pages (<span id="flip-counter">Page 1 / 11</span>)</span>
-          <div style="display:flex; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn" id="flip-prev-btn" style="padding:5px 12px; font-size:12.5px;">&larr; Prev</button>
             <button type="button" class="btn" id="flip-next-btn" style="padding:5px 12px; font-size:12.5px;">Next &rarr;</button>
-            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download class="btn solid" style="padding:5px 12px; font-size:12.5px;">Download PDF</a>
+            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="btn" style="padding:5px 12px; font-size:12.5px;">Open PDF</a>
+            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download="IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="btn solid" style="padding:5px 12px; font-size:12.5px;">Download PDF</a>
           </div>
         </div>
-        <div class="flipbook-stage" id="flipbook-stage">
+        <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab;">
           <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page">&lsaquo;</button>
-          <img id="flip-img" src="assets/thesis_pages/page_1.png" alt="Published Thesis Page 1">
+          <img id="flip-img" src="assets/thesis_pages/page_1.png" alt="Published Thesis Page 1" draggable="false" style="transition:opacity 0.15s ease;">
           <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page">&rsaquo;</button>
         </div>
+        <div class="flip-dots mono" id="flip-dots"></div>
       </div>
     </div>
 
@@ -1234,29 +1258,65 @@
   document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
   document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") e.target.classList.remove("open"); });
 
-  // Swipeable HD Thesis Flipbook (11 Pages)
+  // Swipeable HD Thesis Flipbook (11 Pages) with preloading, page pills & mouse/touch drag
   const totalPages = 11;
   let currentPage = 1;
   const flipImg = document.getElementById("flip-img");
   const flipCounter = document.getElementById("flip-counter");
+  const flipDots = document.getElementById("flip-dots");
+
+  for (let i = 1; i <= totalPages; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "flip-dot" + (i === 1 ? " active" : "");
+    b.textContent = String(i);
+    b.dataset.page = String(i);
+    b.addEventListener("click", () => setFlipPage(i));
+    flipDots.appendChild(b);
+  }
+
+  function preloadPage(n) {
+    const p = n < 1 ? totalPages : (n > totalPages ? 1 : n);
+    const img = new Image();
+    img.src = `assets/thesis_pages/page_${p}.png`;
+  }
+
   function setFlipPage(n) {
     if (n < 1) n = totalPages;
     if (n > totalPages) n = 1;
     currentPage = n;
+    flipCounter.textContent = `Page ${currentPage} / ${totalPages}`;
+    flipDots.querySelectorAll(".flip-dot").forEach(d => {
+      d.classList.toggle("active", Number(d.dataset.page) === currentPage);
+    });
+    flipImg.style.opacity = "0.55";
+    flipImg.onload = () => { flipImg.style.opacity = "1"; };
     flipImg.src = `assets/thesis_pages/page_${currentPage}.png`;
     flipImg.alt = `Published Thesis Page ${currentPage}`;
-    flipCounter.textContent = `Page ${currentPage} / ${totalPages}`;
+    preloadPage(currentPage + 1);
+    preloadPage(currentPage - 1);
   }
-  document.getElementById("flip-prev").addEventListener("click", () => setFlipPage(currentPage - 1));
-  document.getElementById("flip-next").addEventListener("click", () => setFlipPage(currentPage + 1));
+  preloadPage(2);
+
+  document.getElementById("flip-prev").addEventListener("click", e => { e.stopPropagation(); setFlipPage(currentPage - 1); });
+  document.getElementById("flip-next").addEventListener("click", e => { e.stopPropagation(); setFlipPage(currentPage + 1); });
   document.getElementById("flip-prev-btn").addEventListener("click", () => setFlipPage(currentPage - 1));
   document.getElementById("flip-next-btn").addEventListener("click", () => setFlipPage(currentPage + 1));
 
-  let swipeStartX = 0;
+  // Mouse & Touch Swipe on Flipbook Stage
+  let swipeStartX = 0, isSwiping = false;
   const stage = document.getElementById("flipbook-stage");
-  stage.addEventListener("touchstart", e => { swipeStartX = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", e => {
-    const dx = e.changedTouches[0].clientX - swipeStartX;
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    isSwiping = true;
+    swipeStartX = e.clientX;
+    stage.style.cursor = "grabbing";
+  });
+  window.addEventListener("pointerup", e => {
+    if (!isSwiping) return;
+    isSwiping = false;
+    stage.style.cursor = "grab";
+    const dx = e.clientX - swipeStartX;
     if (Math.abs(dx) > 40) setFlipPage(dx < 0 ? currentPage + 1 : currentPage - 1);
   });
 
