@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#fafafa"/>
+  <rect x="24" y="24" width="912" height="492" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="56" y="68" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#6e6e6e" letter-spacing="1.4">APPLIED AI ENGINEERING · TRAINING &amp; QUANTIZATION PIPELINE · 2026</text>
+  <text x="56" y="100" font-family="Georgia, serif" font-size="25" fill="#111111">Custom 7B LLM Fine-Tuning &amp; Local GGUF Quantization (SFT / DPO)</text>
+  <line x1="56" y1="120" x2="904" y2="120" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- Pipeline Nodes -->
+  <!-- 1 -->
+  <rect x="56" y="162" width="152" height="128" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="72" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">STAGE 01</text>
+  <text x="72" y="212" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#111111">Data Curation</text>
+  <text x="72" y="236" font-family="Inter, sans-serif" font-size="12" fill="#444444">Fact-locked academic</text>
+  <text x="72" y="254" font-family="Inter, sans-serif" font-size="12" fill="#444444">pairs &amp; citation rules</text>
+  <text x="72" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">JSONL / Python</text>
+
+  <!-- Arrow 1 -->
+  <line x1="208" y1="226" x2="238" y2="226" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="238,221 246,226 238,231" fill="#111111"/>
+
+  <!-- 2 -->
+  <rect x="246" y="162" width="152" height="128" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="262" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">STAGE 02</text>
+  <text x="262" y="212" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#111111">SFT Training</text>
+  <text x="262" y="236" font-family="Inter, sans-serif" font-size="12" fill="#444444">Supervised Fine-Tuning</text>
+  <text x="262" y="254" font-family="Inter, sans-serif" font-size="12" fill="#444444">7B base architecture</text>
+  <text x="262" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">Google Colab GPU</text>
+
+  <!-- Arrow 2 -->
+  <line x1="398" y1="226" x2="428" y2="226" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="428,221 436,226 428,231" fill="#111111"/>
+
+  <!-- 3 -->
+  <rect x="436" y="162" width="152" height="128" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="452" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">STAGE 03</text>
+  <text x="452" y="212" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#111111">DPO Alignment</text>
+  <text x="452" y="236" font-family="Inter, sans-serif" font-size="12" fill="#444444">Direct Preference Opt.</text>
+  <text x="452" y="254" font-family="Inter, sans-serif" font-size="12" fill="#444444">eliminates repetition</text>
+  <text x="452" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">Preference Pairs</text>
+
+  <!-- Arrow 3 -->
+  <line x1="588" y1="226" x2="618" y2="226" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="618,221 626,226 618,231" fill="#111111"/>
+
+  <!-- 4 -->
+  <rect x="626" y="162" width="278" height="128" fill="#111111"/>
+  <text x="646" y="188" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a3a3">STAGE 04 · DEPLOYMENT</text>
+  <text x="646" y="212" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#ffffff">GGUF Q6_K · Offline RTX 5060</text>
+  <text x="646" y="236" font-family="Inter, sans-serif" font-size="12.5" fill="#d4d4d4">Runs 100% locally within 8GB VRAM</text>
+  <text x="646" y="254" font-family="Inter, sans-serif" font-size="12.5" fill="#d4d4d4">via Ollama / LM Studio with zero cloud APIs</text>
+  <text x="646" y="276" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a3a3">Fact-Locked · Citation Preserved</text>
+
+  <!-- Bottom Metrics Strip -->
+  <line x1="56" y1="336" x2="904" y2="336" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="56" y="366" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">MODEL SCALE</text>
+  <text x="56" y="392" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111111">7B Parameters</text>
+  <text x="56" y="414" font-family="Inter, sans-serif" font-size="12.5" fill="#555555">SFT + DPO aligned weights</text>
+
+  <line x1="268" y1="350" x2="268" y2="424" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="288" y="366" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">QUANTIZATION</text>
+  <text x="288" y="392" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111111">GGUF Q6_K</text>
+  <text x="288" y="414" font-family="Inter, sans-serif" font-size="12.5" fill="#555555">High-precision compression</text>
+
+  <line x1="492" y1="350" x2="492" y2="424" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="512" y="366" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">TARGET HARDWARE</text>
+  <text x="512" y="392" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111111">RTX 5060 (8GB VRAM)</text>
+  <text x="512" y="414" font-family="Inter, sans-serif" font-size="12.5" fill="#555555">Benchmarked offline inference</text>
+
+  <line x1="726" y1="350" x2="726" y2="424" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="746" y="366" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">VALIDATION</text>
+  <text x="746" y="392" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#111111">100% Fact-Locked</text>
+  <text x="746" y="414" font-family="Inter, sans-serif" font-size="12.5" fill="#555555">Numbers &amp; citations intact</text>
+
+  <text x="56" y="484" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6e6e6e">Stack: Python · Google Colab · SFT / DPO · GGUF Quantization · Ollama / LM Studio · Model Evaluation</text>
+</svg>

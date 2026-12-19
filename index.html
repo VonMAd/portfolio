@@ -646,6 +646,10 @@
         <ul>
           <li>3-Month CFD Analysis Engineer Internship (meshing, boundary conditions, solver setup) and 30-Day Aerospace Design Programme.</li>
         </ul>
+        <figure style="margin-top:14px; border:1px solid var(--line); background:#fff; padding:8px;">
+          <img src="assets/ansys_cfd.png" alt="ANSYS Fluent Supersonic Pressure Contour" style="width:100%; height:auto; display:block;">
+          <figcaption class="mono" style="font-size:11.5px; color:var(--muted); margin-top:6px;">ANSYS Fluent CFD &middot; Supersonic Airfoil Pressure Contour Analysis</figcaption>
+        </figure>
       </div>
 
       <div>
@@ -682,6 +686,13 @@
         Four 228.6 mm NACA 4412 propellers were modeled in Autodesk Fusion 360 with 1.6 mm minimum tip walls and embedded 5 g counterweight slots, manufactured in ASA via FDM on a Creality Ender 3 V3 KE, and evaluated across 180 static bench runs (2,000&ndash;4,000 RPM). Parametric statistical analysis (t-tests, Levene&rsquo;s test, Cohen&rsquo;s d) showed the 90&deg; asymmetrical rotor achieved <strong>+8% lift per watt</strong> at 2,000 RPM (8.50 vs. 7.88 kg/kW), while the symmetrical control remained quietest across speeds due to FDM layer-line and micro-imbalance effects.
       </p>
 
+      <figure style="margin-top:20px; border:1px solid var(--line); background:#fff; overflow:hidden;">
+        <img src="assets/hd_propeller_90deg.jpg" alt="90-Degree Asymmetrical 3D-Printed ASA NACA 4412 Propeller with 5g Counterweight" style="width:100%; max-height:380px; object-fit:cover; display:block;">
+        <figcaption class="mono" style="font-size:11.5px; color:var(--muted); padding:10px 14px; border-top:1px solid var(--line); background:#fafafa;">
+          90&deg; Asymmetrical NACA 4412 Prototype &middot; 3D-Printed ASA with Recessed 5 g Steel Counterweight (+8% Lift/Watt at 2,000 RPM)
+        </figcaption>
+      </figure>
+
       <!-- SWIPEABLE HD THESIS PAPER FLIPBOOK -->
       <div class="flipbook-wrap">
         <div class="flipbook-bar">
@@ -709,10 +720,11 @@
     </div>
 
     <div class="tabs">
-      <button class="tab active" data-filter="all">All Work (8)</button>
+      <button class="tab active" data-filter="all">All Work (10)</button>
+      <button class="tab" data-filter="ai">Applied AI &amp; LLMs</button>
       <button class="tab" data-filter="aerospace">Aerospace &amp; CAD</button>
       <button class="tab" data-filter="mro">Process &amp; Quality</button>
-      <button class="tab" data-filter="software">Software Tools</button>
+      <button class="tab" data-filter="software">Offline Web Apps</button>
     </div>
 
     <div class="work-grid" id="work-grid"></div>
@@ -787,9 +799,27 @@
 <script>
   const items = [
     {
+      cat: "ai", date: "2026", role: "Applied AI · Local Domain Agent",
+      title: "AeroForge AI — Local Aeronautical Engineering Assistant",
+      img: "assets/aeroforge_ai.png",
+      desc: "Local-first aeronautical design assistant and 3D workbench grounded in textbook-derived agent skills (Raymer, Anderson, Megson, Beard & McLain).",
+      prob: "General-purpose LLMs hallucinate engineering formulas, violate textbook conventions, and expose proprietary design data through cloud APIs.",
+      built: "Engineered a local-first AI assistant grounded in modular textbook-derived agent skills paired with persistent Markdown memory and 3D aerodynamic/structural workbench auditing.",
+      res: "Delivered a repeatable, zero-cost offline domain agent auditing conceptual sizing, stability derivatives, and structural margins against authoritative references."
+    },
+    {
+      cat: "ai", date: "2026", role: "SFT / DPO · GGUF Q6_K · 8GB VRAM",
+      title: "Custom 7B LLM Fine-Tuning & Quantization Pipeline",
+      img: "assets/llm_sft_dpo_pipeline.svg",
+      desc: "End-to-end SFT and DPO fine-tuning workflow quantized to GGUF (Q6_K) and benchmarked locally on an RTX 5060 (8GB VRAM).",
+      prob: "Off-the-shelf language models generate repetitive academic prose and degrade in factual precision when compressed for consumer 8GB VRAM hardware.",
+      built: "Built an end-to-end Supervised Fine-Tuning (SFT) and Direct Preference Optimization (DPO) pipeline in Google Colab, quantized weights to GGUF (Q6_K), and benchmarked on RTX 5060.",
+      res: "Shipped a locally hosted, fact-locked academic editing model running completely offline within 8GB VRAM while preserving citation structure and numerical accuracy."
+    },
+    {
       cat: "aerospace", date: "Sep–Dec 2025", role: "SOLIDWORKS · FDM 3D Printing",
       title: "3D-Printed Multirotor Frame & DJI F450 Parts Board",
-      img: "assets/p4_img2.png",
+      img: "assets/hd_dji_f450.jpg",
       desc: "Custom SOLIDWORKS hexacopter frame for FDM printing paired with a glass-framed DJI F450 exploded subsystems display.",
       prob: "Commercial drone frames are difficult to adapt for custom payloads, and beginners cannot easily trace internal power and avionics wiring.",
       built: "Modeled custom multirotor hub, cutouts, and landing supports in SOLIDWORKS and assembled a labeled DJI F450 hardware board with QR guide.",
@@ -798,7 +828,7 @@
     {
       cat: "aerospace", date: "Nov–Dec 2024", role: "SOLIDWORKS · Fusion 360",
       title: "Motorized Cutaway Mini Turbofan Engine",
-      img: "assets/p5_img1.png",
+      img: "assets/hd_turbofan.jpg",
       desc: "Multi-part cutaway turbofan modeled in SOLIDWORKS and Fusion 360 with DC drive wiring and illustrated parts list.",
       prob: "Sealed jet engine casings prevent students from seeing how fan, compressor, and turbine stages rotate together.",
       built: "Modeled multi-part cutaway assemblies with clean radial clearances, wired a DC motor through the baseplate, and created a graphic parts list.",
@@ -807,7 +837,7 @@
     {
       cat: "aerospace", date: "Sep–Dec 2025", role: "Aircraft Design 2 · Flight Test",
       title: "Aerobatic RC Fixed-Wing Aircraft",
-      img: "assets/p6_img2.png",
+      img: "assets/hd_rc_plane.jpg",
       desc: "Lead designer and builder of a lightweight fixed-wing RC aircraft — sized, fabricated, CG-tuned, and flight-tested.",
       prob: "Aerobatic RC aircraft require low mass for fast climb/roll rates while remaining stiff enough for rough track landings.",
       built: "Led wing/tail sizing, reinforced airframe fabrication, brushless propulsion and pushrod installation, and CG balancing.",
@@ -816,7 +846,7 @@
     {
       cat: "aerospace", date: "Sep–Dec 2023", role: "Sheet Metal · Riveting",
       title: "Riveted Aluminum Aircraft Wing Rig",
-      img: "assets/p7_img2.png",
+      img: "assets/hd_aluminum_wing.jpg",
       desc: "Twin riveted aluminum rib-and-spar wings validated with 3D-printed scale models and mounted to a wooden control yoke.",
       prob: "Sheet-metal wings twist or exceed weight targets if internal ribs and spars are cut or riveted out of alignment.",
       built: "Modeled twin wings in SOLIDWORKS/Fusion 360, validated fitment with 3D-printed scale pieces, then formed and riveted full-scale aluminum wings.",
