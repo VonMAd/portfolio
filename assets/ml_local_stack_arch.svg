@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#fafafa"/>
+  <rect x="24" y="24" width="912" height="492" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+
+  <text x="56" y="68" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#6e6e6e" letter-spacing="1.4">LOCAL AI SYSTEMS ARCHITECTURE · SINGLE-GPU 8GB VRAM ORCHESTRATION</text>
+  <text x="56" y="100" font-family="Georgia, serif" font-size="25" fill="#111111">Dual-Engine Local LLM Stack (35B MoE + 12B CUDA + MCP Router)</text>
+  <line x1="56" y1="120" x2="904" y2="120" stroke="#111111" stroke-width="1.2"/>
+
+  <!-- Left: Client / MCP / UI Layer -->
+  <rect x="56" y="156" width="230" height="224" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="76" y="184" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">CLIENT &amp; TOOL LAYER</text>
+  <text x="76" y="210" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#111111">MCP Server &amp; Web UI</text>
+  <rect x="76" y="228" width="190" height="36" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="88" y="250" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#111111">local-ai MCP (FastMCP)</text>
+  <rect x="76" y="274" width="190" height="36" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="88" y="296" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#111111">SHA-256 Cache (6.9 ms)</text>
+  <rect x="76" y="320" width="190" height="36" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="88" y="342" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#111111">Workstation UI (:8090)</text>
+
+  <!-- Arrow to Orchestrator -->
+  <line x1="286" y1="268" x2="326" y2="268" stroke="#111111" stroke-width="1.5"/>
+  <polygon points="326,263 335,268 326,273" fill="#111111"/>
+
+  <!-- Middle: Port 8080 Guardrail -->
+  <rect x="335" y="196" width="205" height="144" fill="#111111"/>
+  <text x="355" y="226" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a3a3">PORT 8080 GUARDRAIL</text>
+  <text x="355" y="254" font-family="Inter, sans-serif" font-size="15.5" font-weight="600" fill="#ffffff">VRAM Orchestrator</text>
+  <text x="355" y="280" font-family="Inter, sans-serif" font-size="12" fill="#d4d4d4">Single-engine mutex lock</text>
+  <text x="355" y="298" font-family="Inter, sans-serif" font-size="12" fill="#d4d4d4">Zero OOM engine swapping</text>
+  <text x="355" y="318" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a3a3a3">RTX 5060 · 8,151 MiB</text>
+
+  <!-- Arrows to Dual Engines -->
+  <line x1="540" y1="234" x2="585" y2="206" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="582,201 592,202 587,210" fill="#111111"/>
+  <line x1="540" y1="302" x2="585" y2="330" stroke="#111111" stroke-width="1.4"/>
+  <polygon points="587,325 592,334 582,334" fill="#111111"/>
+
+  <!-- Right Top: Strata 35B MoE -->
+  <rect x="592" y="152" width="312" height="106" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="612" y="178" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">ENGINE A · LONG-CONTEXT REASONING</text>
+  <text x="612" y="204" font-family="Inter, sans-serif" font-size="15.5" font-weight="600" fill="#111111">Strata Qwen4-35B-A3B (MoE)</text>
+  <text x="612" y="226" font-family="Inter, sans-serif" font-size="12.5" fill="#444444">UD-IQ4_XS + Q8_0 MTP Speculative Draft</text>
+  <text x="612" y="244" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6e6e6e">128K Context · INT8 KV · 7.09 GB VRAM</text>
+
+  <!-- Right Bottom: Humanizer 12B CUDA -->
+  <rect x="592" y="278" width="312" height="106" fill="#fafafa" stroke="#111111" stroke-width="1.2"/>
+  <text x="612" y="304" font-family="IBM Plex Mono, monospace" font-size="11" fill="#6e6e6e">ENGINE B · FACT-LOCKED PROSE &amp; QA</text>
+  <text x="612" y="330" font-family="Inter, sans-serif" font-size="15.5" font-weight="600" fill="#111111">12B Imatrix (CUDA llama-server)</text>
+  <text x="612" y="352" font-family="Inter, sans-serif" font-size="12.5" fill="#444444">48-Block Imatrix Q3_K_M + Auto-Repair Loop</text>
+  <text x="612" y="370" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6e6e6e">43.2 tok/s · 98.4% Fact-Clean · 7.05 GB VRAM</text>
+
+  <!-- Footer Strip -->
+  <line x1="56" y1="420" x2="904" y2="420" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="56" y="452" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#111111">Verified Impact:</text>
+  <text x="174" y="452" font-family="Inter, sans-serif" font-size="13.5" fill="#444444">Offloads heavy PDF/DOCX summarization, code synthesis, and academic auditing 100% offline with zero cloud API fees.</text>
+  <text x="56" y="482" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#6e6e6e">Hardware: NVIDIA RTX 5060 (8 GB) · Ryzen 5 7500F · 32 GB DDR5 · Python · CUDA 13.5 · FastMCP · PowerShell</text>
+</svg>

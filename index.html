@@ -615,12 +615,13 @@
     <a href="#" class="site-id">Von Harl Rian B. Madjos</a>
     <nav class="nav">
       <a href="#experience">Experience</a>
-      <a href="#aircraft-design">Aircraft Design</a>
-      <a href="#drone-design">Drone Design</a>
-      <a href="#software-design">Software Design</a>
-      <a href="#modelling-3d">3D Modelling</a>
+      <a href="#aircraft-design">Aircraft</a>
+      <a href="#drone-design">Drone</a>
+      <a href="#ml-ai">ML &amp; AI</a>
+      <a href="#software-design">Software</a>
+      <a href="#modelling-3d">3D CAD</a>
       <a href="#certificates">Certificates</a>
-      <a href="#software-used">Software Used</a>
+      <a href="#software-used">Tools</a>
       <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" class="dl-btn" download>Resume</a>
     </nav>
   </div>
@@ -776,23 +777,35 @@
     <div class="work-grid" id="grid-drone"></div>
   </section>
 
-  <!-- 04 / SOFTWARE DESIGN -->
-  <section id="software-design">
+  <!-- 04 / MACHINE LEARNING & LOCAL AI -->
+  <section id="ml-ai">
     <div class="sec-head">
-      <h2>Software Design &amp; Applied AI</h2>
-      <span class="sec-num mono">04 / SOFTWARE DESIGN</span>
+      <h2>Machine Learning &amp; Local AI Systems</h2>
+      <span class="sec-num mono">04 / MACHINE LEARNING</span>
     </div>
     <p class="sec-intro">
-      Local-first AI engineering assistants, custom 7B LLM fine-tuning and GGUF quantization pipelines for 8GB VRAM hardware, and zero-dependency single-file offline web applications shipped on GitHub Pages.
+      End-to-end LLM fine-tuning (SFT / DPO), importance-matrix (imatrix) GGUF quantization, deterministic fact/symbol verification loops, and dual-engine local inference orchestration benchmarked on consumer 8 GB VRAM hardware (NVIDIA RTX 5060).
     </p>
-    <div class="work-grid" id="grid-software"></div>
+    <div class="work-grid" id="grid-ml"></div>
   </section>
 
-  <!-- 05 / 3D MODELLING DESIGNS -->
+  <!-- 05 / SOFTWARE DESIGN -->
+  <section id="software-design">
+    <div class="sec-head">
+      <h2>Software Design &amp; Offline Web Apps</h2>
+      <span class="sec-num mono">05 / SOFTWARE DESIGN</span>
+    </div>
+    <p class="sec-intro">
+      Zero-dependency single-file offline web applications engineered in vanilla HTML, CSS, and JavaScript with strict SHA-256 Content-Security-Policy, spaced repetition (SRS), interactive canvases, and local analytics.
+    </p>
+    <div class="work-grid three-col" id="grid-software"></div>
+  </section>
+
+  <!-- 06 / 3D MODELLING DESIGNS -->
   <section id="modelling-3d">
     <div class="sec-head">
       <h2>3D Modelling Designs</h2>
-      <span class="sec-num mono">05 / 3D MODELLING</span>
+      <span class="sec-num mono">06 / 3D MODELLING</span>
     </div>
     <p class="sec-intro">
       Parametric multi-part mechanical assemblies, cutaway propulsion models, watertight FDM-ready aerodynamic blades, and structural CAD validation built in SOLIDWORKS and Autodesk Fusion 360.
@@ -803,11 +816,11 @@
     </div>
   </section>
 
-  <!-- 06 / CERTIFICATES -->
+  <!-- 07 / CERTIFICATES -->
   <section id="certificates">
     <div class="sec-head">
       <h2>Certificates &amp; Verified Credentials</h2>
-      <span class="sec-num mono">06 / CERTIFICATES</span>
+      <span class="sec-num mono">07 / CERTIFICATES</span>
     </div>
     <p class="sec-intro">
       Official aviation airworthiness, commercial MRO, peer-reviewed research, Lean Six Sigma, occupational safety, and analytics certificates. Click any certificate to inspect the full-resolution document.
@@ -831,11 +844,11 @@
     </div>
   </section>
 
-  <!-- 07 / SOFTWARE USED -->
+  <!-- 08 / SOFTWARE USED -->
   <section id="software-used">
     <div class="sec-head">
       <h2>Software Used &amp; Technical Stack</h2>
-      <span class="sec-num mono">07 / SOFTWARE USED</span>
+      <span class="sec-num mono">08 / SOFTWARE USED</span>
     </div>
     <p class="sec-intro">
       Engineering CAD/CAE packages, FDM additive manufacturing slicers, commercial aviation MRO platforms, and software/AI development tools actively used across these projects.
@@ -1014,6 +1027,24 @@
       built: "Built an end-to-end SFT and Direct Preference Optimization (DPO) pipeline in Google Colab, quantized weights to GGUF (Q6_K), and benchmarked on an RTX 5060.",
       res: "Shipped a locally hosted, fact-locked academic editing model running completely offline within 8GB VRAM while preserving citations and numerical accuracy."
     },
+    ml_imatrix: {
+      role: "Imatrix Quantization · CUDA · 49/49 Tests", date: "2026",
+      title: "12B LLM Imatrix Quantization & Deterministic Verification Loop",
+      img: "assets/ml_imatrix_benchmark.svg", contain: true,
+      desc: "Re-quantized a 12B model with a 48-block academic importance matrix (PPL = 12.24) paired with a <1 ms deterministic symbol/citation repair engine — boosting fact-clean accuracy from 57.1% to 98.4% (62/63) at 43.2 tok/s.",
+      prob: "Standard Q3_K_M 12B quantization dropped fact-clean accuracy to 57.1%, lost citations, and corrupted technical physics symbols (28.4% retention).",
+      built: "Engineered a 48-block imatrix quantization workflow on native CUDA llama-server (-ngl 99, Q8_0 KV cache) with a source-gated deterministic auto-repair layer and 49-test verification suite.",
+      res: "Raised fact-clean accuracy to 98.4%, physics symbol retention to 97.0% (65/67), and eliminated hallucinations (11 → 0) inside 7.05 GB VRAM."
+    },
+    ml_local_stack: {
+      role: "35B MoE Strata · FastMCP · SHA-256 Cache", date: "2026",
+      title: "Dual-Engine Local LLM Workstation (8 GB VRAM Orchestrator)",
+      img: "assets/ml_local_stack_arch.svg", contain: true,
+      desc: "Single-port (8080) GPU orchestration stack switching cleanly between Strata Qwen4-35B-A3B (128K ctx, Q8_0 MTP speculative draft) and 12B CUDA with a 6.9 ms SHA-256 summary cache and MCP server.",
+      prob: "Running 35B long-context reasoning models alongside specialized 12B models on a single 8 GB GPU causes OOM crashes, cloud token burn, and redundant file reads.",
+      built: "Built an automated single-engine mutex orchestrator, FastMCP local-ai server, 100-entry SHA-256 LRU summary cache, and live VRAM/RAM monitoring web workstation.",
+      res: "Offloads heavy PDF/DOCX summarization, code synthesis, and academic auditing 100% offline with zero cloud API spend and 6.9 ms cache hits."
+    },
     harin: {
       role: "Offline Web App · SHA-256 CSP", date: "2026",
       title: "Harin (하린) — Offline Korean Exam Studio (TOPIK I)",
@@ -1102,7 +1133,8 @@
   // Mount each separated project category
   ["rc_plane", "aluminum_wing", "aeroforge", "ansys_cfd"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
-  ["aeroforge", "llm_pipeline", "harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
+  ["llm_pipeline", "ml_imatrix", "ml_local_stack", "aeroforge"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
+  ["harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
   ["turbofan", "propeller_cad", "hexacopter"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
   // DMAIC card click handler in Experience
