@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <rect width="800" height="460" fill="#fafafa"/>
+  <rect x="24" y="24" width="752" height="412" fill="#ffffff" stroke="#e5e5e5" stroke-width="1"/>
+  <text x="52" y="64" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#666666" letter-spacing="1.2">LEAN SIX SIGMA GREEN BELT · DMAIC CASE STUDY (N = 500 RECORDS)</text>
+  <text x="52" y="92" font-family="Georgia, serif" font-size="22" fill="#111111">Onboarding Cycle-Time Reduction: 28 Days &#8594; 20 Days Target</text>
+
+  <!-- Axes -->
+  <line x1="76" y1="360" x2="730" y2="360" stroke="#111111" stroke-width="1.2"/>
+  <line x1="76" y1="130" x2="76" y2="360" stroke="#d4d4d4" stroke-width="1"/>
+  <line x1="76" y1="245" x2="730" y2="245" stroke="#eeeeee" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="76" y1="160" x2="730" y2="160" stroke="#eeeeee" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Bars (Pareto Top 5 Root Causes) -->
+  <rect x="108" y="168" width="82" height="192" fill="#111111"/>
+  <text x="149" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#111111">20.2%</text>
+  <text x="149" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#333333">Late IT Setup</text>
+
+  <rect x="228" y="206" width="82" height="154" fill="#444444"/>
+  <text x="269" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#333333">16.4%</text>
+  <text x="269" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#333333">Doc Verification</text>
+
+  <rect x="348" y="234" width="82" height="126" fill="#666666"/>
+  <text x="389" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#333333">13.8%</text>
+  <text x="389" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#333333">Manager Approval</text>
+
+  <rect x="468" y="262" width="82" height="98" fill="#888888"/>
+  <text x="509" y="252" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#333333">10.6%</text>
+  <text x="509" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#333333">Background Check</text>
+
+  <rect x="588" y="284" width="82" height="76" fill="#b0b0b0"/>
+  <text x="629" y="274" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#333333">8.2%</text>
+  <text x="629" y="382" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#333333">Orientation Slot</text>
+
+  <!-- Summary pill -->
+  <text x="52" y="416" font-family="IBM Plex Mono, monospace" font-size="12" fill="#555555">Method: Pareto + Ishikawa (Fishbone) + 5-Whys  |  Projected Impact: -8 Days / Hire (~200 Workdays Saved / Month)</text>
+</svg>
