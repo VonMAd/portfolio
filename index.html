@@ -536,74 +536,49 @@
   .flip-dot:hover { border-color: var(--ink); color: var(--ink); }
   .flip-dot.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
 
-  /* 4-Propeller Interactive Showcase */
+  /* 4-Propeller Showcase Grid (Zero Repetition — Click Any to Zoom) */
   .prop-gallery {
     margin-top: 18px;
-    border: 1px solid var(--line);
-    background: #ffffff;
-  }
-  .prop-main-stage {
-    background: #ebeceb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-  }
-  .prop-main-stage img {
-    width: 100%;
-    height: auto;
-    max-height: 440px;
-    object-fit: contain;
-    display: block;
-    transition: opacity 0.15s ease;
-  }
-  .prop-caption {
-    font-size: 11.5px;
-    color: var(--muted);
-    padding: 10px 14px;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: #fafafa;
   }
   .prop-thumbs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    padding: 12px;
-    background: #ffffff;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
   .prop-thumb {
     border: 1px solid var(--line);
-    background: #fafafa;
-    padding: 6px;
+    background: #ffffff;
+    padding: 0;
     cursor: pointer;
     text-align: left;
     font-family: inherit;
+    overflow: hidden;
     transition: border-color 0.15s ease;
   }
   .prop-thumb:hover { border-color: var(--ink); }
-  .prop-thumb.active {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
-    background: #ffffff;
-  }
   .prop-thumb img {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background: #ebeceb;
     display: block;
-    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.2s ease;
+  }
+  .prop-thumb:hover img { transform: scale(1.02); }
+  .prop-thumb-body {
+    padding: 10px 12px;
   }
   .prop-thumb strong {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink);
-    line-height: 1.25;
+    line-height: 1.3;
+    margin-bottom: 2px;
   }
   .prop-thumb span {
     display: block;
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--muted);
   }
 
@@ -1034,32 +1009,34 @@
       </p>
 
       <div class="prop-gallery">
-        <div class="prop-main-stage">
-          <img id="prop-main-img" src="assets/hd_propeller_90deg.webp" alt="90-Degree Asymmetrical 3D-Printed ASA NACA 4412 Propeller" decoding="async">
-        </div>
-        <div class="prop-caption mono" id="prop-main-cap">
-          90&deg; Asymmetrical NACA 4412 Prototype &middot; 3D-Printed ASA + 5 g Steel Counterweight &middot; +8% Lift/Watt at 2,000 RPM (8.50 kg/kW, 73.19 dBA)
-        </div>
         <div class="prop-thumbs" id="prop-thumbs">
-          <button type="button" class="prop-thumb active" data-prop="90">
+          <button type="button" class="prop-thumb" data-prop="90">
             <img src="assets/hd_propeller_90deg.webp" alt="90-degree propeller" decoding="async">
-            <strong>90&deg; Asymmetrical</strong>
-            <span class="mono">+8% Lift/W (Best)</span>
+            <div class="prop-thumb-body">
+              <strong>90&deg; Asymmetrical Prototype</strong>
+              <span class="mono">+8% Lift/W (8.50 kg/kW &middot; 73.19 dBA @ 2k RPM)</span>
+            </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="60">
             <img src="assets/hd_propeller_60deg.webp" alt="60-degree propeller" decoding="async">
-            <strong>60&deg; Asymmetrical</strong>
-            <span class="mono">75.10 dBA @ 2k RPM</span>
+            <div class="prop-thumb-body">
+              <strong>60&deg; Asymmetrical Prototype</strong>
+              <span class="mono">5 g Counterweight &middot; 75.10 dBA @ 2k RPM</span>
+            </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="30">
             <img src="assets/hd_propeller_30deg.webp" alt="30-degree propeller" decoding="async">
-            <strong>30&deg; Asymmetrical</strong>
-            <span class="mono">74.77 dBA @ 2k RPM</span>
+            <div class="prop-thumb-body">
+              <strong>30&deg; Asymmetrical Prototype</strong>
+              <span class="mono">Tight Sector Angle &middot; 74.77 dBA @ 2k RPM</span>
+            </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="180">
             <img src="assets/hd_propeller_180deg.webp" alt="180-degree baseline propeller" decoding="async">
-            <strong>180&deg; Control</strong>
-            <span class="mono">71.49 dBA (Quietest)</span>
+            <div class="prop-thumb-body">
+              <strong>180&deg; Symmetrical Control</strong>
+              <span class="mono">Quietest Baseline (71.49 dBA &middot; 11.7 g ASA)</span>
+            </div>
           </button>
         </div>
       </div>
@@ -1491,36 +1468,43 @@
   document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
   document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") e.target.classList.remove("open"); });
 
-  // 4-Propeller Interactive Showcase Switcher
+  // 4-Propeller Click-to-Zoom Lightbox (Zero Repetition)
   const propSpecs = {
     "90": {
+      title: "90° Asymmetrical NACA 4412 Propeller",
       img: "assets/hd_propeller_90deg.webp",
-      cap: "90° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · +8% Lift/Watt at 2,000 RPM (8.50 kg/kW, 73.19 dBA)"
+      meta: "3D-Printed ASA · +5 g Steel Counterweight",
+      cap: "+8% Lift/Watt at 2,000 RPM (8.50 kg/kW, 73.19 dBA)"
     },
     "60": {
+      title: "60° Asymmetrical NACA 4412 Propeller",
       img: "assets/hd_propeller_60deg.webp",
-      cap: "60° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · 75.10 dBA at 2,000 RPM (1.6 mm min tip wall)"
+      meta: "3D-Printed ASA · +5 g Steel Counterweight",
+      cap: "1.6 mm min tip wall · 75.10 dBA at 2,000 RPM"
     },
     "30": {
+      title: "30° Asymmetrical NACA 4412 Propeller",
       img: "assets/hd_propeller_30deg.webp",
-      cap: "30° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · 74.77 dBA at 2,000 RPM (tight sector angle)"
+      meta: "3D-Printed ASA · +5 g Steel Counterweight",
+      cap: "Tight 30° sector angle · 74.77 dBA at 2,000 RPM"
     },
     "180": {
+      title: "180° Symmetrical Baseline Propeller",
       img: "assets/hd_propeller_180deg.webp",
-      cap: "180° Symmetrical Baseline Control · 3D-Printed ASA (11.7 g, no counterweight) · Quietest across all speeds (71.49 dBA, 7.88 kg/kW at 2,000 RPM)"
+      meta: "3D-Printed ASA · 11.7 g (No Counterweight)",
+      cap: "Quietest across all speeds (71.49 dBA, 7.88 kg/kW at 2,000 RPM)"
     }
   };
-  const propMainImg = document.getElementById("prop-main-img");
-  const propMainCap = document.getElementById("prop-main-cap");
   document.querySelectorAll("[data-prop]").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-prop]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
       const s = propSpecs[btn.dataset.prop];
-      propMainImg.style.opacity = "0.6";
-      propMainImg.onload = () => { propMainImg.style.opacity = "1"; };
-      propMainImg.src = s.img;
-      propMainCap.textContent = s.cap;
+      document.getElementById("cm-meta").textContent = s.meta;
+      document.getElementById("cm-title").textContent = s.title;
+      document.getElementById("cm-img").src = s.img;
+      document.getElementById("cm-img").alt = s.title;
+      document.getElementById("cm-issuer").textContent = s.cap;
+      document.getElementById("cm-code").textContent = "NACA 4412 · 228.6 mm";
+      document.getElementById("cert-modal-bg").classList.add("open");
     });
   });
 
