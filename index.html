@@ -1136,19 +1136,17 @@
     </p>
 
     <div class="tabs" id="cert-tabs">
-      <button class="tab active" data-cert-filter="all">All Certificates (12)</button>
+      <button class="tab active" data-cert-filter="all">All Certificates &amp; Honors (16)</button>
       <button class="tab" data-cert-filter="aviation">Aviation &amp; Airworthiness (6)</button>
-      <button class="tab" data-cert-filter="industry">Industry &amp; Research (2)</button>
-      <button class="tab" data-cert-filter="quality">Quality, Safety &amp; Analytics (4)</button>
+      <button class="tab" data-cert-filter="industry">Industry, Research &amp; Honors (4)</button>
+      <button class="tab" data-cert-filter="quality">Quality, Safety &amp; AI (6)</button>
     </div>
 
     <div class="cert-grid" id="cert-grid"></div>
 
     <div style="margin-top:28px; border-top:1px solid var(--line); padding-top:20px;">
-      <div class="mono" style="font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Additional Licensure &amp; Digital Credentials</div>
+      <div class="mono" style="font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Additional Licensure &amp; Language Scores</div>
       <div class="cert-row"><span>PRC Licensed Aeronautical Engineer &mdash; AELE 2026 (89.45% Overall Rating)</span><span class="mono">Nov 2026</span></div>
-      <div class="cert-row"><span>Anthropic Claude Academy: AI Capabilities and Limitations (ID: cb9c0d88616b65d6dd3cbf40c90016e3)</span><span class="mono">Dec 2026</span></div>
-      <div class="cert-row"><span>Anthropic Claude Academy: AI Fluency &mdash; Framework and Foundations (ID: 3a5814c2d4b7f26588ffd712b25d91ca)</span><span class="mono">Dec 2026</span></div>
       <div class="cert-row" style="border-bottom:none;"><span>TOEIC English Proficiency (Score: 815) &middot; JLPT N5 Japanese Proficiency Passer (2023)</span><span class="mono">Verified</span></div>
     </div>
   </section>
@@ -1588,7 +1586,7 @@
     if (Math.abs(dx) > 40) setFlipPage(dx < 0 ? currentPage + 1 : currentPage - 1);
   });
 
-  // Organized Verified Certificates Gallery (Grouped: 6 Landscape on Rows 1-2, 6 Portrait on Rows 3-4 for visual balance)
+  // Organized Verified Certificates & Honors Gallery (10 Landscape + 6 Portrait grouped cleanly)
   const certItems = [
     {
       cat: "industry", catLabel: "Peer-Reviewed Research", date: "Jun 20, 2026", orient: "landscape",
@@ -1596,6 +1594,34 @@
       issuer: "International Journal of Multidisciplinary Research and Publications",
       code: "Cert No: A5-IJMRAP-V9N1P40Y26",
       img: "assets/certificates/cert_ijmrap_publication.webp"
+    },
+    {
+      cat: "industry", catLabel: "CAD Competition Honor", date: "Jan 2024", orient: "landscape",
+      title: "SolidWorks Model Mania: Academe 3 Champion",
+      issuer: "SOLIDWORKS / Computrends · 1st Place out of 20 Universities",
+      code: "PATTS College of Aeronautics Champion Team",
+      img: "assets/certificates/cert_solidworks_champion.webp"
+    },
+    {
+      cat: "industry", catLabel: "Leadership Honor", date: "Mar 2023", orient: "landscape",
+      title: "ROTC Honor Medal Awardee",
+      issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
+      code: "Honor Medal Awardee (2023)",
+      img: "assets/certificates/cert_rotc_honor.webp"
+    },
+    {
+      cat: "quality", catLabel: "AI Certification", date: "Dec 13, 2026", orient: "landscape",
+      title: "Claude Academy: AI Capabilities and Limitations",
+      issuer: "Anthropic",
+      code: "ID: cb9c0d88616b65d6dd3cbf40c90016e3",
+      img: "assets/certificates/cert_claude_capabilities.webp"
+    },
+    {
+      cat: "quality", catLabel: "AI Certification", date: "Dec 12, 2026", orient: "landscape",
+      title: "Claude Academy: AI Fluency — Framework and Foundations",
+      issuer: "Anthropic",
+      code: "ID: 3a5814c2d4b7f26588ffd712b25d91ca",
+      img: "assets/certificates/cert_claude_fluency.webp"
     },
     {
       cat: "aviation", catLabel: "Composite Structures", date: "Apr 30, 2026", orient: "landscape",
