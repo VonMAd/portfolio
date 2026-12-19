@@ -701,7 +701,7 @@
       <a href="#modelling-3d">3D CAD</a>
       <a href="#certificates">Certificates</a>
       <a href="#software-used">Tools</a>
-      <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" class="dl-btn" download>Resume</a>
+      <button type="button" class="dl-btn" data-doc-preview="resume" style="background:none; cursor:pointer; font-family:inherit; font-size:13px;">Resume</button>
     </nav>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
@@ -714,7 +714,7 @@
     <a href="#modelling-3d">06 &middot; 3D Modelling Designs</a>
     <a href="#certificates">07 &middot; Certificates</a>
     <a href="#software-used">08 &middot; Software Used</a>
-    <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" download>Download Resume PDF &darr;</a>
+    <a href="#resume-preview" data-doc-preview="resume">Preview Resume PDF &rarr;</a>
   </nav>
 </header>
 
@@ -732,9 +732,9 @@
       Licensed Aeronautical Engineer (AELE 2026, 89.45%), SolidWorks Model Mania Champion, and co-author of a UAV propeller aeroacoustics study published in <em>IJMRAP</em> and formally cited in <strong>NASA Technical Memorandum NASA/TM&ndash;20260008368</strong>. Experienced in commercial aircraft line maintenance and material management at Lufthansa Technik Philippines, alongside local LLM engineering and zero-backend web applications.
     </p>
     <div class="doc-links">
-      <a href="downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf" class="btn solid" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_Resume_Harvard.pdf">Resume</a>
-      <a href="downloads/Von_Harl_Rian_Madjos_CV_Harvard.pdf" class="btn" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_CV_Harvard.pdf">Curriculum Vitae</a>
-      <a href="downloads/Von_Harl_Rian_Madjos_Portfolio_2026.pdf" class="btn" target="_blank" rel="noopener" download="Von_Harl_Rian_Madjos_Portfolio_2026.pdf">PDF Portfolio</a>
+      <button type="button" class="btn solid" data-doc-preview="resume">Resume</button>
+      <button type="button" class="btn" data-doc-preview="cv">Curriculum Vitae</button>
+      <button type="button" class="btn" data-doc-preview="portfolio">PDF Portfolio</button>
       <a href="mailto:vonharlrian.madjos@gmail.com" class="btn">Email</a>
       <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener" class="btn">LinkedIn</a>
       <a href="https://github.com/VonMAd" target="_blank" rel="noopener" class="btn">GitHub</a>
@@ -1034,6 +1034,30 @@
       <div><h4>Outcome</h4><div id="m-res"></div></div>
     </div>
     <div id="m-link" style="margin-top:18px;"></div>
+  </div>
+</div>
+
+<!-- Document Preview Modal (Resume / CV / PDF Portfolio) -->
+<div class="modal-bg" id="doc-modal-bg">
+  <div class="modal" style="max-width:880px;">
+    <button class="modal-close" id="doc-modal-close">&times;</button>
+    <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:4px;" id="dm-meta"></div>
+    <h3 style="font-size:19px; font-weight:600; margin-bottom:12px;" id="dm-title"></h3>
+    <div class="flipbook-bar" style="margin-bottom:10px;">
+      <span class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;" id="dm-counter">Page 1 / 1</span>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn" id="dm-prev-btn" style="padding:5px 12px; font-size:12.5px;">&larr; Prev</button>
+        <button type="button" class="btn" id="dm-next-btn" style="padding:5px 12px; font-size:12.5px;">Next &rarr;</button>
+        <a href="#" id="dm-open-pdf" target="_blank" rel="noopener" class="btn" style="padding:5px 12px; font-size:12.5px;">Open PDF</a>
+        <a href="#" id="dm-dl-pdf" download target="_blank" rel="noopener" class="btn solid" style="padding:5px 12px; font-size:12.5px;">Download PDF</a>
+      </div>
+    </div>
+    <div class="flipbook-stage" id="dm-stage" style="cursor:grab; padding:14px;">
+      <button type="button" class="flip-nav prev" id="dm-prev" aria-label="Previous page">&lsaquo;</button>
+      <img id="dm-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Document Preview" draggable="false" style="max-height:66vh; transition:opacity 0.15s ease;">
+      <button type="button" class="flip-nav next" id="dm-next" aria-label="Next page">&rsaquo;</button>
+    </div>
+    <div class="flip-dots mono" id="dm-dots"></div>
   </div>
 </div>
 
@@ -1445,13 +1469,137 @@
   document.getElementById("cert-modal-close").addEventListener("click", () => document.getElementById("cert-modal-bg").classList.remove("open"));
   document.getElementById("cert-modal-bg").addEventListener("click", e => { if (e.target.id === "cert-modal-bg") e.target.classList.remove("open"); });
 
+  // Document Preview Modal (Resume, CV, PDF Portfolio)
+  const docSpecs = {
+    resume: {
+      title: "Resume — Von Harl Rian B. Madjos",
+      meta: "1-Page ATS Harvard Format · Licensed Aeronautical Engineer",
+      dir: "assets/doc_previews/resume",
+      pages: 1,
+      pdf: "downloads/Von_Harl_Rian_Madjos_Resume_Harvard.pdf",
+      filename: "Von_Harl_Rian_Madjos_Resume_Harvard.pdf"
+    },
+    cv: {
+      title: "Curriculum Vitae — Von Harl Rian B. Madjos",
+      meta: "5-Page Comprehensive Harvard CV",
+      dir: "assets/doc_previews/cv",
+      pages: 5,
+      pdf: "downloads/Von_Harl_Rian_Madjos_CV_Harvard.pdf",
+      filename: "Von_Harl_Rian_Madjos_CV_Harvard.pdf"
+    },
+    portfolio: {
+      title: "Visual Engineering & Software Portfolio (2026)",
+      meta: "9-Page Illustrated Engineering Portfolio PDF",
+      dir: "assets/doc_previews/portfolio",
+      pages: 9,
+      pdf: "downloads/Von_Harl_Rian_Madjos_Portfolio_2026.pdf",
+      filename: "Von_Harl_Rian_Madjos_Portfolio_2026.pdf"
+    }
+  };
+
+  let activeDoc = null, dmPage = 1;
+  const dmBg = document.getElementById("doc-modal-bg");
+  const dmImg = document.getElementById("dm-img");
+  const dmCounter = document.getElementById("dm-counter");
+  const dmDots = document.getElementById("dm-dots");
+  const dmPrev = document.getElementById("dm-prev");
+  const dmNext = document.getElementById("dm-next");
+  const dmPrevBtn = document.getElementById("dm-prev-btn");
+  const dmNextBtn = document.getElementById("dm-next-btn");
+
+  function setDocPage(n) {
+    if (!activeDoc) return;
+    if (n < 1) n = activeDoc.pages;
+    if (n > activeDoc.pages) n = 1;
+    dmPage = n;
+    dmCounter.textContent = `Page ${dmPage} / ${activeDoc.pages}`;
+    dmDots.querySelectorAll(".flip-dot").forEach(d => {
+      d.classList.toggle("active", Number(d.dataset.page) === dmPage);
+    });
+    dmImg.style.opacity = "0.55";
+    dmImg.onload = () => { dmImg.style.opacity = "1"; };
+    dmImg.src = `${activeDoc.dir}/page_${dmPage}.jpg`;
+    dmImg.alt = `${activeDoc.title} — Page ${dmPage}`;
+    if (activeDoc.pages > 1) {
+      const nextP = dmPage >= activeDoc.pages ? 1 : dmPage + 1;
+      const pre = new Image();
+      pre.src = `${activeDoc.dir}/page_${nextP}.jpg`;
+    }
+  }
+
+  function openDocModal(key) {
+    activeDoc = docSpecs[key];
+    if (!activeDoc) return;
+    document.getElementById("dm-meta").textContent = activeDoc.meta;
+    document.getElementById("dm-title").textContent = activeDoc.title;
+    document.getElementById("dm-open-pdf").href = activeDoc.pdf;
+    const dl = document.getElementById("dm-dl-pdf");
+    dl.href = activeDoc.pdf;
+    dl.setAttribute("download", activeDoc.filename);
+
+    const multi = activeDoc.pages > 1;
+    dmPrev.style.display = multi ? "grid" : "none";
+    dmNext.style.display = multi ? "grid" : "none";
+    dmPrevBtn.style.display = multi ? "inline-flex" : "none";
+    dmNextBtn.style.display = multi ? "inline-flex" : "none";
+    dmDots.innerHTML = "";
+    if (multi) {
+      for (let i = 1; i <= activeDoc.pages; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "flip-dot" + (i === 1 ? " active" : "");
+        b.textContent = String(i);
+        b.dataset.page = String(i);
+        b.addEventListener("click", () => setDocPage(i));
+        dmDots.appendChild(b);
+      }
+    }
+    setDocPage(1);
+    dmBg.classList.add("open");
+  }
+
+  document.querySelectorAll("[data-doc-preview]").forEach(el => {
+    el.addEventListener("click", e => {
+      e.preventDefault();
+      openDocModal(el.dataset.docPreview);
+    });
+  });
+  dmPrev.addEventListener("click", e => { e.stopPropagation(); setDocPage(dmPage - 1); });
+  dmNext.addEventListener("click", e => { e.stopPropagation(); setDocPage(dmPage + 1); });
+  dmPrevBtn.addEventListener("click", () => setDocPage(dmPage - 1));
+  dmNextBtn.addEventListener("click", () => setDocPage(dmPage + 1));
+  document.getElementById("doc-modal-close").addEventListener("click", () => dmBg.classList.remove("open"));
+  dmBg.addEventListener("click", e => { if (e.target.id === "doc-modal-bg") dmBg.classList.remove("open"); });
+
+  let dmSwipeX = 0, dmSwiping = false;
+  const dmStage = document.getElementById("dm-stage");
+  dmStage.addEventListener("pointerdown", e => {
+    if (!activeDoc || activeDoc.pages <= 1 || e.target.closest("button")) return;
+    dmSwiping = true;
+    dmSwipeX = e.clientX;
+    dmStage.style.cursor = "grabbing";
+  });
+  window.addEventListener("pointerup", e => {
+    if (!dmSwiping) return;
+    dmSwiping = false;
+    dmStage.style.cursor = "grab";
+    const dx = e.clientX - dmSwipeX;
+    if (Math.abs(dx) > 40) setDocPage(dx < 0 ? dmPage + 1 : dmPage - 1);
+  });
+
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       document.getElementById("modal-bg").classList.remove("open");
       document.getElementById("cert-modal-bg").classList.remove("open");
+      dmBg.classList.remove("open");
     }
-    if (e.key === "ArrowRight") setFlipPage(currentPage + 1);
-    if (e.key === "ArrowLeft") setFlipPage(currentPage - 1);
+    if (dmBg.classList.contains("open") && activeDoc && activeDoc.pages > 1) {
+      if (e.key === "ArrowRight") setDocPage(dmPage + 1);
+      if (e.key === "ArrowLeft") setDocPage(dmPage - 1);
+    } else {
+      if (e.key === "ArrowRight") setFlipPage(currentPage + 1);
+      if (e.key === "ArrowLeft") setFlipPage(currentPage - 1);
+    }
   });
 
   renderCerts();
