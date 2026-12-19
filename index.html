@@ -112,7 +112,7 @@
     background-image:
       linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.92) 90%, #ffffff 100%),
       linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.80) 42%, rgba(255, 255, 255, 0.22) 82%, rgba(255, 255, 255, 0.08) 100%),
-      url("assets/hero_aircraft_banner.jpg");
+      url("assets/hero_aircraft_banner.webp");
     background-size: cover;
     background-position: right 42%;
     background-repeat: no-repeat;
@@ -483,6 +483,77 @@
   .flip-dot:hover { border-color: var(--ink); color: var(--ink); }
   .flip-dot.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
 
+  /* 4-Propeller Interactive Showcase */
+  .prop-gallery {
+    margin-top: 18px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+  .prop-main-stage {
+    background: #ebeceb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .prop-main-stage img {
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    display: block;
+    transition: opacity 0.15s ease;
+  }
+  .prop-caption {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #fafafa;
+  }
+  .prop-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 12px;
+    background: #ffffff;
+  }
+  .prop-thumb {
+    border: 1px solid var(--line);
+    background: #fafafa;
+    padding: 6px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .prop-thumb:hover { border-color: var(--ink); }
+  .prop-thumb.active {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+    background: #ffffff;
+  }
+  .prop-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #ebeceb;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .prop-thumb strong {
+    display: block;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .prop-thumb span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
   /* Tabs */
   .tabs {
     display: flex;
@@ -705,9 +776,10 @@
     .hero-band {
       background-image:
         linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.88) 65%, #ffffff 100%),
-        url("assets/hero_aircraft_banner.jpg");
+        url("assets/hero_aircraft_banner.webp");
       background-position: 72% top;
     }
+    .prop-thumbs { grid-template-columns: repeat(2, 1fr); }
     .wrap, .topbar-inner { padding: 0 18px; }
     .hero-id-row { flex-direction: column; align-items: flex-start; gap: 14px; }
     .hero-avatar { width: 72px; height: 72px; }
@@ -758,7 +830,7 @@
     <!-- INTRO -->
     <section class="intro">
       <div class="hero-id-row">
-        <img src="assets/profile_photo.jpg?v=2" alt="Engr. Von Harl Rian B. Madjos" class="hero-avatar">
+        <img src="assets/profile_photo.webp" alt="Engr. Von Harl Rian B. Madjos" class="hero-avatar" fetchpriority="high" decoding="async">
         <div>
           <h1>Von Harl Rian B. Madjos</h1>
           <div class="intro-role">Licensed Aeronautical Engineer &middot; Aircraft &amp; Drone Design, MRO, 3D CAD &amp; Applied AI &middot; General Trias, Cavite, Philippines</div>
@@ -886,12 +958,36 @@
         <strong>What We Built &amp; Found:</strong> We designed four 9-inch (228.6 mm) NACA 4412 propellers in Fusion 360 (standard 180&deg; plus 30&deg;, 60&deg;, and 90&deg; uneven angles) with built-in 5 g metal balance weights, 3D-printed them in strong ASA plastic, and ran 180 real bench tests from 2,000 to 4,000 RPM. The 90&deg; blade produced <strong>+8% more lift per watt</strong> at 2,000 RPM (8.50 vs. 7.88 kg/kW), while the normal 180&deg; blade stayed quietest overall (71.49 dBA) because 3D-printed layer lines add extra broadband noise on uneven blades.
       </p>
 
-      <figure style="margin-top:18px; border:1px solid var(--line); background:#f2f2f2; overflow:hidden;">
-        <img src="assets/hd_propeller_90deg.jpg?v=2" alt="90-Degree Asymmetrical 3D-Printed ASA NACA 4412 Propeller" style="width:100%; height:auto; max-height:480px; object-fit:contain; display:block; margin:0 auto;">
-        <figcaption class="mono" style="font-size:11.5px; color:var(--muted); padding:9px 14px; border-top:1px solid var(--line); background:#fafafa;">
-          90&deg; Asymmetrical NACA 4412 Prototype &middot; 3D-Printed ASA with Recessed 5 g Steel Counterweight (+8% Lift/Watt at 2,000 RPM)
-        </figcaption>
-      </figure>
+      <div class="prop-gallery">
+        <div class="prop-main-stage">
+          <img id="prop-main-img" src="assets/hd_propeller_90deg.webp" alt="90-Degree Asymmetrical 3D-Printed ASA NACA 4412 Propeller" decoding="async">
+        </div>
+        <div class="prop-caption mono" id="prop-main-cap">
+          90&deg; Asymmetrical NACA 4412 Prototype &middot; 3D-Printed ASA + 5 g Steel Counterweight &middot; +8% Lift/Watt at 2,000 RPM (8.50 kg/kW, 73.19 dBA)
+        </div>
+        <div class="prop-thumbs" id="prop-thumbs">
+          <button type="button" class="prop-thumb active" data-prop="90">
+            <img src="assets/hd_propeller_90deg.webp" alt="90-degree propeller" decoding="async">
+            <strong>90&deg; Asymmetrical</strong>
+            <span class="mono">+8% Lift/W (Best)</span>
+          </button>
+          <button type="button" class="prop-thumb" data-prop="60">
+            <img src="assets/hd_propeller_60deg.webp" alt="60-degree propeller" decoding="async">
+            <strong>60&deg; Asymmetrical</strong>
+            <span class="mono">75.10 dBA @ 2k RPM</span>
+          </button>
+          <button type="button" class="prop-thumb" data-prop="30">
+            <img src="assets/hd_propeller_30deg.webp" alt="30-degree propeller" decoding="async">
+            <strong>30&deg; Asymmetrical</strong>
+            <span class="mono">74.77 dBA @ 2k RPM</span>
+          </button>
+          <button type="button" class="prop-thumb" data-prop="180">
+            <img src="assets/hd_propeller_180deg.webp" alt="180-degree baseline propeller" decoding="async">
+            <strong>180&deg; Control</strong>
+            <span class="mono">71.49 dBA (Quietest)</span>
+          </button>
+        </div>
+      </div>
 
       <div class="flipbook-wrap">
         <div class="flipbook-bar">
@@ -905,7 +1001,7 @@
         </div>
         <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab;">
           <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page">&lsaquo;</button>
-          <img id="flip-img" src="assets/thesis_pages/page_1.png" alt="Published Thesis Page 1" draggable="false" style="transition:opacity 0.15s ease;">
+          <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" decoding="async" style="transition:opacity 0.15s ease;">
           <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page">&rsaquo;</button>
         </div>
         <div class="flip-dots mono" id="flip-dots"></div>
@@ -1129,7 +1225,7 @@
     rc_plane: {
       role: "Aircraft Design 2 · Flight Test", date: "Sep–Dec 2025",
       title: "Aerobatic RC Fixed-Wing Aircraft",
-      img: "assets/hd_rc_plane.jpg",
+      img: "assets/hd_rc_plane.webp",
       desc: "Led the sizing, lightweight build, balance tuning, and live outdoor flight testing of an agile fixed-wing RC aircraft.",
       prob: "An aerobatic RC plane has to stay very light to climb and roll fast, yet strong enough to survive rough landings.",
       built: "Sized the wing and tail, built a reinforced lightweight frame, wired the brushless motor and controls, and tuned the center of gravity.",
@@ -1138,7 +1234,7 @@
     aluminum_wing: {
       role: "Aircraft Structures · Riveting", date: "Sep–Dec 2023",
       title: "Riveted Aluminum Aircraft Wing Rig",
-      img: "assets/hd_aluminum_wing.jpg",
+      img: "assets/hd_aluminum_wing.webp",
       desc: "Built two full-scale riveted aluminum aircraft wings after checking part fit with 3D-printed scale models, mounted to a wooden control-yoke cockpit.",
       prob: "Metal wings twist or get too heavy if the internal ribs and spars are cut or riveted slightly out of line.",
       built: "Modeled both wings in SOLIDWORKS and Fusion 360, tested fitment with small 3D-printed check parts, then formed and riveted full-scale aluminum wings.",
@@ -1147,7 +1243,7 @@
     ansys_cfd: {
       role: "ANSYS Fluent · DesignX CFD", date: "2026",
       title: "Supersonic Airfoil CFD Pressure Simulation",
-      img: "assets/ansys_cfd.png", contain: true,
+      img: "assets/ansys_cfd.webp", contain: true,
       desc: "Set up an airflow mesh and ran a supersonic pressure simulation in ANSYS Fluent to visualize sharp shockwaves around a high-speed airfoil.",
       prob: "At supersonic speeds, sudden shockwaves create huge pressure spikes that add drag and stress the wing structure.",
       built: "Prepared the airfoil shape, built the fluid mesh, set airflow boundary conditions, and ran the solver in ANSYS Fluent.",
@@ -1156,7 +1252,7 @@
     aeroforge: {
       role: "Aircraft Design · Local AI", date: "2026",
       title: "AeroForge AI — Offline Aircraft Design Assistant",
-      img: "assets/aeroforge_ai.png",
+      img: "assets/aeroforge_ai.webp",
       desc: "Built an offline aircraft design assistant and 3D viewer backed by standard aerospace textbooks so engineering math stays accurate and private.",
       prob: "Regular AI chatbots often make up aircraft formulas, break textbook rules, and send private design data to cloud servers.",
       built: "Connected a local AI assistant to structured rules from core aerospace textbooks (Raymer, Anderson, Megson, Beard & McLain) plus a 3D aerodynamics workbench.",
@@ -1165,7 +1261,7 @@
     dji_f450: {
       role: "UAV Hardware · Display Board", date: "Sep–Dec 2025",
       title: "DJI F450 Exploded Parts Display Board",
-      img: "assets/hd_dji_f450.jpg",
+      img: "assets/hd_dji_f450.webp",
       desc: "Built a glass-framed DJI F450 display board laying out every motor, ESC, flight controller, GPS, camera, battery, and QR guide clearly.",
       prob: "When a drone is assembled, beginners cannot see how power and control signals flow between hidden internal parts.",
       built: "Laid out and mounted every DJI F450 component inside a custom wooden frame with clear printed labels and a scannable QR guide.",
@@ -1174,7 +1270,7 @@
     hexacopter: {
       role: "SOLIDWORKS · 3D Printing", date: "Sep–Dec 2025",
       title: "Custom 3D-Printed Delivery Hexacopter",
-      img: "assets/hd_hexacopter.jpg",
+      img: "assets/hd_hexacopter.webp",
       desc: "Modeled a custom 6-motor drone hub, weight-saving cutouts, arms, and landing legs in SOLIDWORKS and 3D-printed the prototype.",
       prob: "Store-bought drone frames are hard to modify when you need custom cargo mounts or fast student prototyping.",
       built: "Designed the six-arm hub, cutouts, motor mounts, and landing supports in SOLIDWORKS specifically for reliable desktop 3D printing.",
@@ -1210,7 +1306,7 @@
     harin: {
       role: "Offline Web App · Korean Exam", date: "2026",
       title: "Harin (하린) — Offline Korean Exam Studio (TOPIK I)",
-      img: "assets/p8_img2.png",
+      img: "assets/p8_img2.webp",
       desc: "Free all-in-one Korean study app with 1,762 words, 177 grammar lessons, reading & listening practice, spoken audio, and a timed 200-point mock exam.",
       prob: "Korean exam learners rarely find one free offline tool that combines alphabet lessons, audio, reading, and timed practice tests.",
       built: "Packaged 9 study modules, spaced-repetition flashcards, Korean voice audio, and local backup export into one secure offline HTML file.",
@@ -1220,7 +1316,7 @@
     haruka: {
       role: "Offline Web App · Japanese Study", date: "2026",
       title: "Haruka (春香) — Offline Japanese Study Studio (JLPT N5 & N4)",
-      img: "assets/p8_img1.png",
+      img: "assets/p8_img1.webp",
       desc: "Free single-file Japanese study app with Hiragana, Katakana, 560 Kanji, 187 grammar guides, 1,861 flashcards, drawing canvas, and 40 listening drills.",
       prob: "Most Japanese apps lock basics behind paid subscriptions or force learners to jump between five different websites.",
       built: "Combined character charts, verb flashcards, an interactive stroke-drawing pad, and listening drills into one clean offline web app.",
@@ -1230,7 +1326,7 @@
     mental_math: {
       role: "Offline Web App · Speed Trainer", date: "2026",
       title: "Mental Math — Speed Arithmetic Trainer",
-      img: "assets/p9_img1.png",
+      img: "assets/p9_img1.webp",
       desc: "Fast arithmetic drill app that tracks your 5 slowest answers every round, drills your weakest operation in one click, and maps an 84-day streak.",
       prob: "Most online math sites are cluttered with ads and never show you which exact questions are slowing you down.",
       built: "Built a clean single-file trainer with custom number ranges, timed sprints, touch keypad, and automatic slow-question tracking.",
@@ -1240,7 +1336,7 @@
     turbofan: {
       role: "SOLIDWORKS · Fusion 360", date: "Nov–Dec 2024",
       title: "Motorized Cutaway Mini Turbofan Engine",
-      img: "assets/hd_turbofan.jpg",
+      img: "assets/hd_turbofan.webp",
       desc: "Modeled a cutaway tabletop jet engine in SOLIDWORKS and Fusion 360, wired a DC motor to spin all inner stages, and made a visual parts sheet.",
       prob: "Real jet engines are sealed in metal shells, so students cannot see how the fan, compressor, and turbine spin together inside.",
       built: "Designed open cutaway windows with clean spinning clearances, wired a safe DC wall-adapter drive through the base, and created a parts guide.",
@@ -1249,7 +1345,7 @@
     propeller_cad: {
       role: "Autodesk Fusion 360 · 4-Variant CAD", date: "2025–2026",
       title: "4-Variant NACA 4412 UAV Propeller CAD Suite",
-      img: "assets/cad_propeller_4variants.jpg", contain: true,
+      img: "assets/cad_propeller_4variants.webp", contain: true,
       desc: "Designed all four 9-inch propeller shapes (180°, 30°, 60°, 90°) in Fusion 360 with safe 1.6 mm blade tips and snug 5 g steel counterweight pockets.",
       prob: "3D-printed uneven drone blades snap at thin tips or shake violently unless balance weights and wall thickness are modeled cleanly.",
       built: "Picked the NACA 4412 airfoil in XFLR5, modeled all four twisted rotors in Fusion 360 with built-in weight slots, and printed them solid in ASA.",
@@ -1263,7 +1359,7 @@
     el.className = "work-card";
     el.innerHTML = `
       <div class="work-img-wrap">
-        <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" loading="lazy">
+        <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" decoding="async">
       </div>
       <div class="work-body">
         <div class="work-meta mono"><span>${p.role}</span><span>${p.date}</span></div>
@@ -1322,6 +1418,39 @@
   document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
   document.getElementById("modal-bg").addEventListener("click", e => { if (e.target.id === "modal-bg") e.target.classList.remove("open"); });
 
+  // 4-Propeller Interactive Showcase Switcher
+  const propSpecs = {
+    "90": {
+      img: "assets/hd_propeller_90deg.webp",
+      cap: "90° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · +8% Lift/Watt at 2,000 RPM (8.50 kg/kW, 73.19 dBA)"
+    },
+    "60": {
+      img: "assets/hd_propeller_60deg.webp",
+      cap: "60° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · 75.10 dBA at 2,000 RPM (1.6 mm min tip wall)"
+    },
+    "30": {
+      img: "assets/hd_propeller_30deg.webp",
+      cap: "30° Asymmetrical NACA 4412 Prototype · 3D-Printed ASA + 5 g Steel Counterweight · 74.77 dBA at 2,000 RPM (tight sector angle)"
+    },
+    "180": {
+      img: "assets/hd_propeller_180deg.webp",
+      cap: "180° Symmetrical Baseline Control · 3D-Printed ASA (11.7 g, no counterweight) · Quietest across all speeds (71.49 dBA, 7.88 kg/kW at 2,000 RPM)"
+    }
+  };
+  const propMainImg = document.getElementById("prop-main-img");
+  const propMainCap = document.getElementById("prop-main-cap");
+  document.querySelectorAll("[data-prop]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-prop]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const s = propSpecs[btn.dataset.prop];
+      propMainImg.style.opacity = "0.6";
+      propMainImg.onload = () => { propMainImg.style.opacity = "1"; };
+      propMainImg.src = s.img;
+      propMainCap.textContent = s.cap;
+    });
+  });
+
   // Swipeable HD Thesis Flipbook (11 Pages) with preloading, page pills & mouse/touch drag
   const totalPages = 11;
   let currentPage = 1;
@@ -1342,7 +1471,7 @@
   function preloadPage(n) {
     const p = n < 1 ? totalPages : (n > totalPages ? 1 : n);
     const img = new Image();
-    img.src = `assets/thesis_pages/page_${p}.png`;
+    img.src = `assets/thesis_pages/page_${p}.webp`;
   }
 
   function setFlipPage(n) {
@@ -1355,7 +1484,7 @@
     });
     flipImg.style.opacity = "0.55";
     flipImg.onload = () => { flipImg.style.opacity = "1"; };
-    flipImg.src = `assets/thesis_pages/page_${currentPage}.png`;
+    flipImg.src = `assets/thesis_pages/page_${currentPage}.webp`;
     flipImg.alt = `Published Thesis Page ${currentPage}`;
     preloadPage(currentPage + 1);
     preloadPage(currentPage - 1);
@@ -1391,84 +1520,84 @@
       title: "IJMRAP Certificate of Publication (Vol. 9, Issue 1)",
       issuer: "International Journal of Multidisciplinary Research and Publications",
       code: "Cert No: A5-IJMRAP-V9N1P40Y26",
-      img: "assets/certificates/cert_ijmrap_publication.jpg"
+      img: "assets/certificates/cert_ijmrap_publication.webp"
     },
     {
       cat: "aviation", catLabel: "Composite Structures", date: "Apr 30, 2026", orient: "landscape",
       title: "Fundamentals of Composites",
       issuer: "PATTS College of Aeronautics × HEATCON Composite Systems",
       code: "Control No: AEE26-FO-0826",
-      img: "assets/certificates/cert_heatcon_composites.jpg"
+      img: "assets/certificates/cert_heatcon_composites.webp"
     },
     {
       cat: "aviation", catLabel: "Ground Operations", date: "Jun 16, 2025", orient: "landscape",
       title: "Aircraft Run-Up and Taxi Training",
       issuer: "PATTS College of Aeronautics × FAST Aviation Academy, Inc.",
       code: "Technical Course Completion",
-      img: "assets/certificates/cert_runup_taxi.jpg?v=2"
+      img: "assets/certificates/cert_runup_taxi.webp"
     },
     {
       cat: "quality", catLabel: "Process Improvement", date: "May 3, 2026", orient: "landscape",
       title: "Certified Lean Six Sigma Green Belt",
       issuer: "Council for Six Sigma Certification (CSSC) / MSTConnect",
       code: "Certificate ID: CSS-LSSGB-00919",
-      img: "assets/certificates/cert_lssgb_cssc.jpg"
+      img: "assets/certificates/cert_lssgb_cssc.webp"
     },
     {
       cat: "quality", catLabel: "Process Improvement", date: "May 1–3, 2026", orient: "landscape",
       title: "Lean Six Sigma Green Belt 3-Day Intensive Training",
       issuer: "MSTConnect Educational Consultancy (PRC CPD Provider)",
       code: "DMAIC, Root Cause Analysis & Control Plans",
-      img: "assets/certificates/cert_lssgb_mstconnect.jpg"
+      img: "assets/certificates/cert_lssgb_mstconnect.webp"
     },
     {
       cat: "quality", catLabel: "Analytics & AI", date: "May 7, 2026", orient: "landscape",
       title: "Career Boost with Power BI and AI (8-Hour Course)",
       issuer: "Exodus Experts · Microsoft Certified Trainer (MCT)",
       code: "Authenticity Code: A85F937F",
-      img: "assets/certificates/cert_powerbi_ai.jpg"
+      img: "assets/certificates/cert_powerbi_ai.webp"
     },
     {
       cat: "industry", catLabel: "Industry MRO", date: "Apr 30, 2026", orient: "portrait",
       title: "Lufthansa Technik Philippines — 420-Hour OJT Certification",
       issuer: "Lufthansa Technik Philippines, Inc. (Material Management Dept.)",
       code: "Feb 10 – Apr 30, 2026",
-      img: "assets/certificates/cert_lufthansa_ojt.jpg?v=2"
+      img: "assets/certificates/cert_lufthansa_ojt.webp"
     },
     {
       cat: "aviation", catLabel: "Airworthiness", date: "Mar 30, 2026", orient: "portrait",
       title: "Continuing Airworthiness Management (EASA Part M)",
       issuer: "Advance Aviation Institute (PRC Accredited)",
       code: "AAIEASAM26-01 · CLPPVPRFRSB-ZVLLKJZVZ-XCWXMXTRTW",
-      img: "assets/certificates/cert_easa_partm.jpg"
+      img: "assets/certificates/cert_easa_partm.webp"
     },
     {
       cat: "aviation", catLabel: "Airworthiness", date: "Mar 16, 2026", orient: "portrait",
       title: "Initial Airworthiness Requirements (EASA Part 21)",
       issuer: "Advance Aviation Institute (PRC Accredited)",
       code: "AAIEASA2126-01 · FLLLJQWBQDJ-RGDJGHJFD-WBQQQHZNND",
-      img: "assets/certificates/cert_easa_part21.jpg"
+      img: "assets/certificates/cert_easa_part21.webp"
     },
     {
       cat: "aviation", catLabel: "Reliability Engineering", date: "Mar 8, 2026", orient: "portrait",
       title: "Aircraft Reliability Control Program",
       issuer: "Advance Aviation Institute (FAA AC 120-17B / EASA / ICAO)",
       code: "AAIARCP26-01 · TLZZQLZQDHV-XPHXPWSQP-RDLLKFLKLH",
-      img: "assets/certificates/cert_arcp.jpg"
+      img: "assets/certificates/cert_arcp.webp"
     },
     {
       cat: "aviation", catLabel: "Type Familiarization", date: "Nov 2024", orient: "portrait",
       title: "A319/A320/A321 (CFM56) General Familiarization Course",
       issuer: "Aplus Technical Training Center (CAAP Approved No. 2014-03)",
       code: "Control No: A320GENFAMPATTSB4S1-2024-11",
-      img: "assets/certificates/cert_a320_genfam.jpg?v=2"
+      img: "assets/certificates/cert_a320_genfam.webp"
     },
     {
       cat: "quality", catLabel: "Occupational Safety", date: "Feb 21, 2026", orient: "portrait",
       title: "DOLE BOSH Safety Officer 1 (SO1) with Training of Trainers",
       issuer: "1PHILSAFE Training and Development Services (DOLE Acc.)",
       code: "ID: 1PTDS-BOSH-SO1-B260140-003",
-      img: "assets/certificates/cert_bosh_so1.jpg"
+      img: "assets/certificates/cert_bosh_so1.webp"
     }
   ];
 
@@ -1558,12 +1687,12 @@
     });
     dmImg.style.opacity = "0.55";
     dmImg.onload = () => { dmImg.style.opacity = "1"; };
-    dmImg.src = `${activeDoc.dir}/page_${dmPage}.jpg`;
+    dmImg.src = `${activeDoc.dir}/page_${dmPage}.webp`;
     dmImg.alt = `${activeDoc.title} — Page ${dmPage}`;
     if (activeDoc.pages > 1) {
       const nextP = dmPage >= activeDoc.pages ? 1 : dmPage + 1;
       const pre = new Image();
-      pre.src = `${activeDoc.dir}/page_${nextP}.jpg`;
+      pre.src = `${activeDoc.dir}/page_${nextP}.webp`;
     }
   }
 
