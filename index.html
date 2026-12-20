@@ -1081,44 +1081,49 @@
     .fact-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 0; }
     .fact-cell:last-child { border-bottom: none; }
   }
-  .end-links {
+  .doc-list {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
+  }
+  .doc-row {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding-top: 28px;
-    margin-top: 8px;
-    border-top: 1px solid var(--line);
-  }
-  .end-links a,
-  .end-links button {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: var(--ink-2);
-    background: #ffffff;
-    border: 1px solid var(--line-strong);
-    border-radius: 6px;
-    padding: 8px 15px;
-    cursor: pointer;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
     text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    font-family: inherit;
+    cursor: pointer;
+    transition: padding-left 0.15s ease, color 0.15s ease;
   }
-  .end-links a:hover,
-  .end-links button:hover {
-    background: #f8fafc;
+  .doc-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .doc-row:first-child {
+    padding-top: 2px;
+  }
+  .doc-row-title {
+    font-size: 14px;
+    font-weight: 600;
     color: var(--ink);
-    border-color: #94a3b8;
   }
-  .end-links button.primary {
-    background: #0f172a;
-    color: #ffffff;
-    border-color: #0f172a;
+  .doc-row-meta {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
   }
-  .end-links button.primary:hover {
-    background: #1e293b;
-    border-color: #1e293b;
-    color: #ffffff;
+  .doc-row:hover {
+    padding-left: 5px;
+  }
+  .doc-row:hover .doc-row-title,
+  .doc-row:hover .doc-row-meta {
+    color: #0f2942;
   }
 </style>
 </head>
@@ -1409,14 +1414,49 @@
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="end-links" aria-label="Documents and contact">
-      <button type="button" class="primary" data-doc-preview="resume">Resume</button>
-      <button type="button" data-doc-preview="cv">CV</button>
-      <button type="button" data-doc-preview="portfolio">Portfolio</button>
-      <a href="mailto:vonharlrian.madjos@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/VonMAd" target="_blank" rel="noopener">GitHub</a>
+  <!-- DOCUMENTS & CONTACT -->
+  <section id="contact">
+    <div class="sec-head">
+      <h2>Documents &amp; Contact</h2>
+    </div>
+    <div class="software-grid">
+      <div class="sw-box">
+        <h3>Documents</h3>
+        <div class="doc-list">
+          <button type="button" class="doc-row" data-doc-preview="resume">
+            <span class="doc-row-title">Resume</span>
+            <span class="doc-row-meta mono">1-Page PDF &nearr;</span>
+          </button>
+          <button type="button" class="doc-row" data-doc-preview="cv">
+            <span class="doc-row-title">Curriculum Vitae</span>
+            <span class="doc-row-meta mono">5-Page PDF &nearr;</span>
+          </button>
+          <button type="button" class="doc-row" data-doc-preview="portfolio">
+            <span class="doc-row-title">Engineering Portfolio</span>
+            <span class="doc-row-meta mono">9-Page PDF &nearr;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sw-box">
+        <h3>Contact</h3>
+        <div class="doc-list">
+          <a href="mailto:vonharlrian.madjos@gmail.com" class="doc-row">
+            <span class="doc-row-title">Email</span>
+            <span class="doc-row-meta mono">vonharlrian.madjos@gmail.com &nearr;</span>
+          </a>
+          <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener" class="doc-row">
+            <span class="doc-row-title">LinkedIn</span>
+            <span class="doc-row-meta mono">von-harl-rian-b-madjos &nearr;</span>
+          </a>
+          <a href="https://github.com/VonMAd" target="_blank" rel="noopener" class="doc-row">
+            <span class="doc-row-title">GitHub</span>
+            <span class="doc-row-meta mono">github.com/VonMAd &nearr;</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
