@@ -1724,13 +1724,14 @@
     achGrid.appendChild(el);
   });
 
-  // Verified Certificates Ranked by Novelty and Industry Prestige (14 Certificates)
+  // Verified Certificates Ranked by Novelty and Industry Prestige (14 Certificates with Official Issuer Logos)
   const certItems = [
     {
       cat: "industry", catLabel: "Peer-Reviewed Research", date: "Jun 20, 2026", orient: "landscape",
       title: "IJMRAP Certificate of Publication · Vol. 9, Issue 1",
       issuer: "International Journal of Multidisciplinary Research and Publications",
       code: "Cert No: A5-IJMRAP-V9N1P40Y26",
+      logo: "assets/logos/certs/ijmrap.webp", logoAlt: "IJMRAP",
       img: "assets/certificates/cert_ijmrap_publication.webp"
     },
     {
@@ -1738,6 +1739,7 @@
       title: "Lufthansa Technik Philippines 420-Hour OJT Certification",
       issuer: "Lufthansa Technik Philippines, Inc. · Material Management Dept.",
       code: "Feb 10 to Apr 30, 2026",
+      logo: "assets/logos/lufthansa.svg", logoAlt: "Lufthansa Technik",
       img: "assets/certificates/cert_lufthansa_ojt.webp"
     },
     {
@@ -1745,6 +1747,7 @@
       title: "Initial Airworthiness Requirements · EASA Part 21",
       issuer: "Advance Aviation Institute · PRC Accredited",
       code: "AAIEASA2126-01 · FLLLJQWBQDJ-RGDJGHJFD-WBQQQHZNND",
+      logo: "assets/logos/certs/aai.webp", logoAlt: "Advance Aviation Institute",
       img: "assets/certificates/cert_easa_part21.webp"
     },
     {
@@ -1752,6 +1755,7 @@
       title: "Continuing Airworthiness Management · EASA Part M",
       issuer: "Advance Aviation Institute · PRC Accredited",
       code: "AAIEASAM26-01 · CLPPVPRFRSB-ZVLLKJZVZ-XCWXMXTRTW",
+      logo: "assets/logos/certs/aai.webp", logoAlt: "Advance Aviation Institute",
       img: "assets/certificates/cert_easa_partm.webp"
     },
     {
@@ -1759,6 +1763,7 @@
       title: "Aircraft Reliability Control Program",
       issuer: "Advance Aviation Institute · FAA AC 120-17B / EASA / ICAO",
       code: "AAIARCP26-01 · TLZZQLZQDHV-XPHXPWSQP-RDLLKFLKLH",
+      logo: "assets/logos/certs/aai.webp", logoAlt: "Advance Aviation Institute",
       img: "assets/certificates/cert_arcp.webp"
     },
     {
@@ -1766,6 +1771,7 @@
       title: "A319/A320/A321 CFM56 General Familiarization Course",
       issuer: "Aplus Technical Training Center · CAAP Approved No. 2014-03",
       code: "Control No: A320GENFAMPATTSB4S1-2024-11",
+      logo: "assets/logos/certs/aplus.webp", logoAlt: "Aplus Technical Training Center",
       img: "assets/certificates/cert_a320_genfam.webp"
     },
     {
@@ -1773,6 +1779,7 @@
       title: "Fundamentals of Composites",
       issuer: "PATTS College of Aeronautics × HEATCON Composite Systems",
       code: "Control No: AEE26-FO-0826",
+      logo: "assets/logos/certs/heatcon.webp", logoAlt: "HEATCON Composite Systems",
       img: "assets/certificates/cert_heatcon_composites.webp"
     },
     {
@@ -1780,6 +1787,7 @@
       title: "Aircraft Run-Up and Taxi Training",
       issuer: "PATTS College of Aeronautics × FAST Aviation Academy, Inc.",
       code: "Technical Course Completion",
+      logo: "assets/logos/certs/fast_aviation.webp", logoAlt: "FAST Aviation Academy",
       img: "assets/certificates/cert_runup_taxi.webp"
     },
     {
@@ -1787,6 +1795,7 @@
       title: "Certified Lean Six Sigma Green Belt",
       issuer: "Council for Six Sigma Certification CSSC / MSTConnect",
       code: "Certificate ID: CSS-LSSGB-00919",
+      logo: "assets/logos/certs/cssc.webp", logoAlt: "Council for Six Sigma Certification",
       img: "assets/certificates/cert_lssgb_cssc.webp"
     },
     {
@@ -1794,6 +1803,7 @@
       title: "DOLE BOSH Safety Officer 1 with Training of Trainers",
       issuer: "1PHILSAFE Training and Development Services · DOLE Accredited",
       code: "ID: 1PTDS-BOSH-SO1-B260140-003",
+      logo: "assets/logos/certs/philsafe.webp", logoAlt: "1PHILSAFE",
       img: "assets/certificates/cert_bosh_so1.webp"
     },
     {
@@ -1801,6 +1811,7 @@
       title: "Claude Academy: AI Capabilities and Limitations",
       issuer: "Anthropic",
       code: "ID: cb9c0d88616b65d6dd3cbf40c90016e3",
+      logo: "assets/logos/certs/anthropic.webp", logoAlt: "Anthropic",
       img: "assets/certificates/cert_claude_capabilities.webp"
     },
     {
@@ -1808,6 +1819,7 @@
       title: "Claude Academy: AI Fluency Framework and Foundations",
       issuer: "Anthropic",
       code: "ID: 3a5814c2d4b7f26588ffd712b25d91ca",
+      logo: "assets/logos/certs/anthropic.webp", logoAlt: "Anthropic",
       img: "assets/certificates/cert_claude_fluency.webp"
     },
     {
@@ -1815,6 +1827,7 @@
       title: "Career Boost with Power BI and AI · 8-Hour Course",
       issuer: "Exodus Experts · Microsoft Certified Trainer",
       code: "Authenticity Code: A85F937F",
+      logo: "assets/logos/certs/exodus_mct.webp", logoAlt: "Microsoft Certified Trainer",
       img: "assets/certificates/cert_powerbi_ai.webp"
     },
     {
@@ -1822,6 +1835,7 @@
       title: "Lean Six Sigma Green Belt 3-Day Intensive Training",
       issuer: "MSTConnect Educational Consultancy · PRC CPD Provider",
       code: "DMAIC, Root Cause Analysis & Control Plans",
+      logo: "assets/logos/certs/mstconnect.webp", logoAlt: "MSTConnect",
       img: "assets/certificates/cert_lssgb_mstconnect.webp"
     }
   ];
@@ -1835,7 +1849,10 @@
       el.innerHTML = `
         <div class="cert-thumb-wrap ${c.orient}"><img src="${c.img}" alt="${c.title}" loading="lazy" decoding="async"></div>
         <div class="cert-card-body">
-          <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:2px;">
+            <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
+            ${c.logo ? `<img src="${c.logo}" alt="${c.logoAlt}" style="height:26px; width:auto; max-width:86px; object-fit:contain; border-radius:4px; flex-shrink:0;">` : ""}
+          </div>
           <h3>${c.title}</h3>
           <div class="cert-issuer">${c.issuer}</div>
           <div class="cert-code mono">${c.code}</div>
