@@ -1681,13 +1681,17 @@
       title: "SolidWorks Model Mania: Academe 3 Champion",
       issuer: "SOLIDWORKS / Computrends · 1st Place out of 20 Universities",
       code: "PATTS College of Aeronautics Champion Team",
+      logo: "assets/logos/solidworks.svg",
+      logoAlt: "SOLIDWORKS",
       img: "assets/certificates/cert_solidworks_champion.webp"
     },
     {
       catLabel: "Leadership Honor", date: "Mar 2023", orient: "landscape",
       title: "ROTC Honor Medal Awardee",
-      issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
+      issuer: "Philippine Air Force ROTC · PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
       code: "India Squad · Honor Medal Awardee · 2023",
+      logo: "assets/logos/paf.webp",
+      logoAlt: "Philippine Air Force",
       img: "assets/certificates/cert_rotc_honor.webp?v=3"
     }
   ];
@@ -1699,7 +1703,10 @@
     el.innerHTML = `
       <div class="cert-thumb-wrap ${c.orient}"><img src="${c.img}" alt="${c.title}" loading="lazy" decoding="async"></div>
       <div class="cert-card-body">
-        <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:2px;">
+          <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
+          ${c.logo ? `<img src="${c.logo}" alt="${c.logoAlt}" style="height:28px; width:auto; max-width:96px; object-fit:contain; flex-shrink:0;">` : ""}
+        </div>
         <h3>${c.title}</h3>
         <div class="cert-issuer">${c.issuer}</div>
         <div class="cert-code mono">${c.code}</div>
