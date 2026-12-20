@@ -317,6 +317,20 @@
     line-height: 1.15;
     letter-spacing: -0.025em;
   }
+  .proj-subhead {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: -0.015em;
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f1f5f9;
+    scroll-margin-top: 68px;
+  }
+  .proj-subhead:first-of-type {
+    margin-top: 0;
+  }
   .license-card {
     display: flex;
     align-items: center;
@@ -1075,9 +1089,7 @@
   <div class="topbar-inner">
     <nav class="nav" aria-label="Portfolio sections">
       <a href="#experience">Experience</a>
-      <a href="#drone-design">Drone</a>
-      <a href="#aircraft-design">Aircraft</a>
-      <a href="#modelling-3d">Powerplant</a>
+      <a href="#projects">Projects</a>
       <a href="#license">License</a>
       <a href="#languages">Languages</a>
       <a href="#achievements">Achievements</a>
@@ -1166,11 +1178,13 @@
     </div>
   </section>
 
-  <!-- PROPELLER & DRONE DESIGN (Highest Novelty) -->
-  <section id="drone-design">
+  <!-- PROJECTS -->
+  <section id="projects">
     <div class="sec-head">
-      <h2>Propeller &amp; Drone Design</h2>
+      <h2>Projects</h2>
     </div>
+
+    <h3 class="proj-subhead" id="drone-design">Propeller &amp; Drone Design</h3>
 
     <!-- NASA-Cited Propeller Design Study (Unified Card Outline Matching Drone Cards) -->
     <article class="research-box">
@@ -1245,21 +1259,11 @@
     </article>
 
     <div class="work-grid" id="grid-drone"></div>
-  </section>
 
-  <!-- AIRCRAFT DESIGN -->
-  <section id="aircraft-design">
-    <div class="sec-head">
-      <h2>Aircraft Design</h2>
-    </div>
+    <h3 class="proj-subhead" id="aircraft-design">Aircraft Design</h3>
     <div class="work-grid" id="grid-aircraft"></div>
-  </section>
 
-  <!-- AIRCRAFT POWERPLANT -->
-  <section id="modelling-3d">
-    <div class="sec-head">
-      <h2>Aircraft Powerplant</h2>
-    </div>
+    <h3 class="proj-subhead" id="modelling-3d">Aircraft Powerplant</h3>
     <div class="work-grid single-feature" id="grid-3d"></div>
   </section>
 
@@ -1661,7 +1665,7 @@
       title: "IJMRAP Certificate of Publication · Vol. 9, Issue 1",
       issuer: "International Journal of Multidisciplinary Research and Publications",
       code: "A5-IJMRAP-V9N1P40Y26",
-      logo: "assets/logos/certs/ijmrap.webp", logoAlt: "IJMRAP",
+      logo: "assets/logos/certs/ijmrap.webp?v=2", logoAlt: "IJMRAP",
       img: "assets/certificates/cert_ijmrap_publication.webp"
     },
     {
