@@ -1158,7 +1158,7 @@
     <p class="sec-intro">
       Practical AI models and tools that run 100% offline on a regular 8 GB RTX 5060 GPU, built to stay accurate on numbers, keep private files off the cloud, and cut API costs to zero.
     </p>
-    <div class="work-grid" id="grid-ml"></div>
+    <div class="work-grid three-col" id="grid-ml"></div>
   </section>
 
   <!-- 05 / SOFTWARE DESIGN -->
@@ -1500,7 +1500,7 @@
   // Mount each separated project category (ZERO duplicate cards across sections)
   ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
-  ["aeroforge", "llm_pipeline", "ml_imatrix", "ml_local_stack"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
+  ["llm_pipeline", "ml_imatrix", "ml_local_stack"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
   ["harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
   ["turbofan"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
