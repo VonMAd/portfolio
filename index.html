@@ -1079,8 +1079,8 @@
     <a href="#" class="site-id">Von Harl Rian B. Madjos</a>
     <nav class="nav">
       <a href="#experience">Experience</a>
-      <a href="#aircraft-design">Aircraft</a>
       <a href="#drone-design">Drone</a>
+      <a href="#aircraft-design">Aircraft</a>
       <a href="#modelling-3d">Powerplant</a>
       <a href="#license">License</a>
       <a href="#certificates">Certificates</a>
@@ -1097,8 +1097,8 @@
   </div>
   <nav class="mobile-nav" id="mobile-nav">
     <a href="#experience">Experience</a>
-    <a href="#aircraft-design">Aircraft Design</a>
     <a href="#drone-design">Propeller &amp; Drone Design</a>
+    <a href="#aircraft-design">Aircraft Design</a>
     <a href="#modelling-3d">Aircraft Powerplant</a>
     <a href="#license">License</a>
     <a href="#certificates">Certificates</a>
@@ -1196,18 +1196,7 @@
     </div>
   </section>
 
-  <!-- 02 / AIRCRAFT DESIGN -->
-  <section id="aircraft-design">
-    <div class="sec-head">
-      <h2>Aircraft Design</h2>
-    </div>
-    <p class="sec-intro">
-      Undergraduate aircraft design and structures projects built at PATTS College of Aeronautics, covering an aerobatic RC plane and a functional aluminum aircraft wing structure.
-    </p>
-    <div class="work-grid" id="grid-aircraft"></div>
-  </section>
-
-  <!-- 03 / PROPELLER & DRONE DESIGN -->
+  <!-- PROPELLER & DRONE DESIGN (Highest Novelty) -->
   <section id="drone-design">
     <div class="sec-head">
       <h2>Propeller &amp; Drone Design</h2>
@@ -1279,6 +1268,17 @@
     </article>
 
     <div class="work-grid" id="grid-drone"></div>
+  </section>
+
+  <!-- AIRCRAFT DESIGN -->
+  <section id="aircraft-design">
+    <div class="sec-head">
+      <h2>Aircraft Design</h2>
+    </div>
+    <p class="sec-intro">
+      Undergraduate aircraft design and structures projects built at PATTS College of Aeronautics, covering an aerobatic RC plane and a functional aluminum aircraft wing structure.
+    </p>
+    <div class="work-grid" id="grid-aircraft"></div>
   </section>
 
   <!-- AIRCRAFT POWERPLANT -->
@@ -1523,7 +1523,7 @@
 
   // Mount each separated project category (ZERO duplicate cards across sections)
   ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
-  ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
+  ["hexacopter", "dji_f450"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
   ["turbofan"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
   // Mobile Menu Toggle
@@ -1646,7 +1646,7 @@
     if (Math.abs(dx) > 40) setFlipPage(dx < 0 ? currentPage + 1 : currentPage - 1);
   });
 
-  // Organized Verified Certificates & Honors Gallery (10 Landscape + 6 Portrait grouped cleanly)
+  // Verified Certificates & Honors Ranked by Novelty and Competitive Prestige
   const certItems = [
     {
       cat: "industry", catLabel: "Peer-Reviewed Research", date: "Jun 20, 2026", orient: "landscape",
@@ -1663,6 +1663,13 @@
       img: "assets/certificates/cert_solidworks_champion.webp"
     },
     {
+      cat: "industry", catLabel: "Industry MRO", date: "Apr 30, 2026", orient: "portrait",
+      title: "Lufthansa Technik Philippines 420-Hour OJT Certification",
+      issuer: "Lufthansa Technik Philippines, Inc. · Material Management Dept.",
+      code: "Feb 10 to Apr 30, 2026",
+      img: "assets/certificates/cert_lufthansa_ojt.webp"
+    },
+    {
       cat: "industry", catLabel: "Leadership Honor", date: "Mar 2023", orient: "landscape",
       title: "ROTC Honor Medal Awardee",
       issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
@@ -1670,18 +1677,32 @@
       img: "assets/certificates/cert_rotc_honor.webp?v=3"
     },
     {
-      cat: "quality", catLabel: "AI Certification", date: "Dec 13, 2026", orient: "landscape",
-      title: "Claude Academy: AI Capabilities and Limitations",
-      issuer: "Anthropic",
-      code: "ID: cb9c0d88616b65d6dd3cbf40c90016e3",
-      img: "assets/certificates/cert_claude_capabilities.webp"
+      cat: "aviation", catLabel: "Airworthiness", date: "Mar 16, 2026", orient: "portrait",
+      title: "Initial Airworthiness Requirements · EASA Part 21",
+      issuer: "Advance Aviation Institute · PRC Accredited",
+      code: "AAIEASA2126-01 · FLLLJQWBQDJ-RGDJGHJFD-WBQQQHZNND",
+      img: "assets/certificates/cert_easa_part21.webp"
     },
     {
-      cat: "quality", catLabel: "AI Certification", date: "Dec 12, 2026", orient: "landscape",
-      title: "Claude Academy: AI Fluency Framework and Foundations",
-      issuer: "Anthropic",
-      code: "ID: 3a5814c2d4b7f26588ffd712b25d91ca",
-      img: "assets/certificates/cert_claude_fluency.webp"
+      cat: "aviation", catLabel: "Airworthiness", date: "Mar 30, 2026", orient: "portrait",
+      title: "Continuing Airworthiness Management · EASA Part M",
+      issuer: "Advance Aviation Institute · PRC Accredited",
+      code: "AAIEASAM26-01 · CLPPVPRFRSB-ZVLLKJZVZ-XCWXMXTRTW",
+      img: "assets/certificates/cert_easa_partm.webp"
+    },
+    {
+      cat: "aviation", catLabel: "Reliability Engineering", date: "Mar 8, 2026", orient: "portrait",
+      title: "Aircraft Reliability Control Program",
+      issuer: "Advance Aviation Institute · FAA AC 120-17B / EASA / ICAO",
+      code: "AAIARCP26-01 · TLZZQLZQDHV-XPHXPWSQP-RDLLKFLKLH",
+      img: "assets/certificates/cert_arcp.webp"
+    },
+    {
+      cat: "aviation", catLabel: "Type Familiarization", date: "Nov 2024", orient: "portrait",
+      title: "A319/A320/A321 CFM56 General Familiarization Course",
+      issuer: "Aplus Technical Training Center · CAAP Approved No. 2014-03",
+      code: "Control No: A320GENFAMPATTSB4S1-2024-11",
+      img: "assets/certificates/cert_a320_genfam.webp"
     },
     {
       cat: "aviation", catLabel: "Composite Structures", date: "Apr 30, 2026", orient: "landscape",
@@ -1705,11 +1726,25 @@
       img: "assets/certificates/cert_lssgb_cssc.webp"
     },
     {
-      cat: "quality", catLabel: "Process Improvement", date: "May 1 to 3, 2026", orient: "landscape",
-      title: "Lean Six Sigma Green Belt 3-Day Intensive Training",
-      issuer: "MSTConnect Educational Consultancy · PRC CPD Provider",
-      code: "DMAIC, Root Cause Analysis & Control Plans",
-      img: "assets/certificates/cert_lssgb_mstconnect.webp"
+      cat: "quality", catLabel: "Occupational Safety", date: "Feb 21, 2026", orient: "portrait",
+      title: "DOLE BOSH Safety Officer 1 with Training of Trainers",
+      issuer: "1PHILSAFE Training and Development Services · DOLE Accredited",
+      code: "ID: 1PTDS-BOSH-SO1-B260140-003",
+      img: "assets/certificates/cert_bosh_so1.webp"
+    },
+    {
+      cat: "quality", catLabel: "AI Certification", date: "Dec 13, 2026", orient: "landscape",
+      title: "Claude Academy: AI Capabilities and Limitations",
+      issuer: "Anthropic",
+      code: "ID: cb9c0d88616b65d6dd3cbf40c90016e3",
+      img: "assets/certificates/cert_claude_capabilities.webp"
+    },
+    {
+      cat: "quality", catLabel: "AI Certification", date: "Dec 12, 2026", orient: "landscape",
+      title: "Claude Academy: AI Fluency Framework and Foundations",
+      issuer: "Anthropic",
+      code: "ID: 3a5814c2d4b7f26588ffd712b25d91ca",
+      img: "assets/certificates/cert_claude_fluency.webp"
     },
     {
       cat: "quality", catLabel: "Analytics & AI", date: "May 7, 2026", orient: "landscape",
@@ -1719,46 +1754,11 @@
       img: "assets/certificates/cert_powerbi_ai.webp"
     },
     {
-      cat: "industry", catLabel: "Industry MRO", date: "Apr 30, 2026", orient: "portrait",
-      title: "Lufthansa Technik Philippines 420-Hour OJT Certification",
-      issuer: "Lufthansa Technik Philippines, Inc. · Material Management Dept.",
-      code: "Feb 10 to Apr 30, 2026",
-      img: "assets/certificates/cert_lufthansa_ojt.webp"
-    },
-    {
-      cat: "aviation", catLabel: "Airworthiness", date: "Mar 30, 2026", orient: "portrait",
-      title: "Continuing Airworthiness Management · EASA Part M",
-      issuer: "Advance Aviation Institute · PRC Accredited",
-      code: "AAIEASAM26-01 · CLPPVPRFRSB-ZVLLKJZVZ-XCWXMXTRTW",
-      img: "assets/certificates/cert_easa_partm.webp"
-    },
-    {
-      cat: "aviation", catLabel: "Airworthiness", date: "Mar 16, 2026", orient: "portrait",
-      title: "Initial Airworthiness Requirements · EASA Part 21",
-      issuer: "Advance Aviation Institute · PRC Accredited",
-      code: "AAIEASA2126-01 · FLLLJQWBQDJ-RGDJGHJFD-WBQQQHZNND",
-      img: "assets/certificates/cert_easa_part21.webp"
-    },
-    {
-      cat: "aviation", catLabel: "Reliability Engineering", date: "Mar 8, 2026", orient: "portrait",
-      title: "Aircraft Reliability Control Program",
-      issuer: "Advance Aviation Institute · FAA AC 120-17B / EASA / ICAO",
-      code: "AAIARCP26-01 · TLZZQLZQDHV-XPHXPWSQP-RDLLKFLKLH",
-      img: "assets/certificates/cert_arcp.webp"
-    },
-    {
-      cat: "aviation", catLabel: "Type Familiarization", date: "Nov 2024", orient: "portrait",
-      title: "A319/A320/A321 CFM56 General Familiarization Course",
-      issuer: "Aplus Technical Training Center · CAAP Approved No. 2014-03",
-      code: "Control No: A320GENFAMPATTSB4S1-2024-11",
-      img: "assets/certificates/cert_a320_genfam.webp"
-    },
-    {
-      cat: "quality", catLabel: "Occupational Safety", date: "Feb 21, 2026", orient: "portrait",
-      title: "DOLE BOSH Safety Officer 1 with Training of Trainers",
-      issuer: "1PHILSAFE Training and Development Services · DOLE Accredited",
-      code: "ID: 1PTDS-BOSH-SO1-B260140-003",
-      img: "assets/certificates/cert_bosh_so1.webp"
+      cat: "quality", catLabel: "Process Improvement", date: "May 1 to 3, 2026", orient: "landscape",
+      title: "Lean Six Sigma Green Belt 3-Day Intensive Training",
+      issuer: "MSTConnect Educational Consultancy · PRC CPD Provider",
+      code: "DMAIC, Root Cause Analysis & Control Plans",
+      img: "assets/certificates/cert_lssgb_mstconnect.webp"
     }
   ];
 
