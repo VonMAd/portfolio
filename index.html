@@ -186,60 +186,66 @@
   .btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 7px;
-    padding: 8px 15px;
+    height: 38px;
+    padding: 0 15px;
+    font-family: inherit;
     font-size: 13.5px;
     font-weight: 500;
-    border-radius: 5px;
+    line-height: 1;
+    border-radius: 6px;
     border: 1px solid var(--line);
-    background: #fff;
+    background: #ffffff;
     color: var(--ink);
-    transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     cursor: pointer;
     position: relative;
     overflow: hidden;
   }
-  .btn:hover { border-color: var(--ink); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06); }
+  .btn:hover { border-color: #94a3b8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
   .btn.solid {
-    background: var(--ink);
+    background: #0f172a;
     color: #fff;
-    border-color: var(--ink);
+    border-color: #0f172a;
   }
-  .btn.solid:hover { background: #222222; }
+  .btn.solid:hover { background: #1e293b; border-color: #1e293b; }
   .btn svg.btn-ico { width: 15px; height: 15px; flex-shrink: 0; }
 
-  /* Subtle Relevant Gradient Picture Backgrounds on Hero Action Tabs */
+  /* Clean Executive Subtle Gradient Accents on Hero Action Tabs */
   .btn.tab-resume {
-    background-image:
-      linear-gradient(95deg, rgba(17, 17, 17, 0.94) 38%, rgba(17, 17, 17, 0.68) 100%),
-      url("assets/doc_previews/resume/page_1.webp");
-    background-size: cover;
-    background-position: right top;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
     color: #ffffff;
-    border-color: #111111;
+    border-color: #0f172a;
+  }
+  .btn.tab-resume:hover {
+    background: linear-gradient(135deg, #1e293b 0%, #254e7a 100%);
+    border-color: #1e3a5f;
   }
   .btn.tab-cv {
-    background-image:
-      linear-gradient(95deg, rgba(255, 255, 255, 0.95) 36%, rgba(244, 246, 250, 0.72) 100%),
-      url("assets/doc_previews/cv/page_1.webp");
-    background-size: cover;
-    background-position: right top;
+    background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+    border-color: #c7d2fe;
+    color: #1e293b;
   }
   .btn.tab-portfolio {
-    background-image:
-      linear-gradient(95deg, rgba(255, 255, 255, 0.94) 34%, rgba(240, 245, 252, 0.68) 100%),
-      url("assets/doc_previews/portfolio/page_1.webp");
-    background-size: cover;
-    background-position: right center;
+    background: linear-gradient(135deg, #ffffff 0%, #ecfeff 100%);
+    border-color: #a5f3fc;
+    color: #0f172a;
   }
   .btn.tab-email {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 30%, rgba(226, 236, 252, 0.88) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    border-color: #bfdbfe;
+    color: #0f172a;
   }
   .btn.tab-linkedin {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 30%, rgba(10, 102, 194, 0.16) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+    border-color: #bae6fd;
+    color: #0c4a6e;
   }
   .btn.tab-github {
-    background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 30%, rgba(24, 24, 27, 0.14) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+    border-color: #cbd5e1;
+    color: #0f172a;
   }
 
   /* 4-Column Key Facts Strip */
@@ -320,6 +326,39 @@
     align-items: start;
   }
   .exp-block h3 { font-size: 16.5px; font-weight: 600; margin-bottom: 2px; }
+  .exp-company-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .exp-company-head.spaced { margin-top: 26px; }
+  .exp-logo {
+    height: 26px;
+    width: auto;
+    max-width: 72px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+  }
+  .exp-company-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .exp-company-link:hover {
+    color: #1d4ed8;
+    border-bottom-color: #1d4ed8;
+  }
+  .exp-ext {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .exp-company-link:hover .exp-ext { color: #1d4ed8; }
   .exp-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
   .exp-block ul { margin-left: 18px; color: var(--ink-2); font-size: 14px; }
   .exp-block li { margin-bottom: 8px; text-align: justify; }
@@ -856,14 +895,29 @@
     .wrap, .topbar-inner { padding: 0 18px; }
     .hero-id-row { flex-direction: column; align-items: flex-start; gap: 14px; }
     .hero-avatar { width: 72px; height: 72px; }
-    .facts-strip, .work-grid, .work-grid.three-col, .cert-grid, .software-grid, .two-col, .pbr-row {
+    .work-grid, .work-grid.three-col, .cert-grid, .software-grid, .two-col, .pbr-row {
       grid-template-columns: 1fr;
     }
-    .fact-cell { border-right: none; border-bottom: 1px solid var(--line); padding-left: 0; }
+    .facts-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .fact-cell {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .fact-cell:nth-child(odd) { padding-left: 0; }
+    .fact-cell:nth-child(even) { border-right: none; padding-right: 0; }
+    .fact-cell:nth-last-child(-n+2) { border-bottom: none; }
     .nav { display: none; }
     .menu-toggle { display: inline-flex; align-items: center; }
     .cert-row { flex-direction: column; gap: 2px; }
     .research-box { padding: 18px; }
+  }
+  @media (max-width: 420px) {
+    .facts-strip { grid-template-columns: 1fr; }
+    .fact-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .fact-cell:last-child { border-bottom: none; }
   }
 </style>
 </head>
@@ -945,7 +999,7 @@
       <div class="facts-strip">
         <div class="fact-cell">
           <div class="fact-head">
-            <svg class="fact-logo" viewBox="0 0 28 28" width="20" height="20" aria-label="PRC"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#111" stroke-width="1.8"/><text x="14" y="17.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Inter,sans-serif" fill="#111">PRC</text></svg>
+            <img src="assets/logos/prc.svg" alt="Professional Regulation Commission Philippines" class="fact-logo" style="height:24px;">
             <span class="fact-k">Licensure</span>
           </div>
           <div class="fact-v">AELE 2026 &middot; 89.45%</div>
@@ -987,7 +1041,10 @@
 
     <div class="two-col">
       <div class="exp-block">
-        <h3>Lufthansa Technik Philippines</h3>
+        <div class="exp-company-head">
+          <img src="assets/logos/lufthansa.svg" alt="Lufthansa Technik Philippines" class="exp-logo">
+          <h3><a href="https://www.lufthansa-technik.com/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
+        </div>
         <div class="exp-sub mono">OJT Trainee &middot; 420 Hours &middot; Feb 10 to Apr 30, 2026 &middot; Metro Manila</div>
         <ul>
           <li><strong>Line Maintenance for A330, A321, and B777-300ER:</strong> Assisted licensed mechanics with A330 wheel and tire changes, aircraft jacking, bolt torquing, B777 landing gear lubrication, IDG oil changes, and A321 routine checks, corrosion checks, and part removals including filters, valves, and thrust reversers.</li>
@@ -995,10 +1052,13 @@
           <li><strong>Calibration &amp; Parts Logistics:</strong> Helped calibrate precision torque wrenches and logged incoming aircraft parts in Central Receiving using Traxx and SharePoint.</li>
         </ul>
 
-        <h3 style="margin-top:24px;">DesignX / CADD Skills Academy</h3>
-        <div class="exp-sub mono">Ongoing Technical Programs &middot; Nov 2026 to Present</div>
+        <div class="exp-company-head spaced">
+          <img src="assets/logos/cadd_skills_academy.png" alt="CADD Skills Academy" class="exp-logo" style="height:30px;">
+          <h3><a href="https://caddskillsacademy.com/" target="_blank" rel="noopener" class="exp-company-link">DesignX / CADD Skills Academy <span class="exp-ext">&nearr;</span></a></h3>
+        </div>
+        <div class="exp-sub mono">Design Aerospace Engineer Internship &middot; Nov 2026 to Present</div>
         <ul>
-          <li>Hands-on training in CFD airflow simulation, meshing, solver setup, and 3D aerospace part design.</li>
+          <li>Hands-on aerospace design engineering internship covering CFD airflow simulation, meshing, solver setup, and 3D aerospace part design.</li>
         </ul>
       </div>
 
@@ -1322,13 +1382,13 @@
       res: "Finished two straight, rigid full-scale metal wing frames mounted cleanly to the cockpit test rig."
     },
     ansys_cfd: {
-      role: "ANSYS Fluent · Supersonic CFD", date: "2026",
-      title: "Supersonic Airfoil CFD Pressure Simulation",
+      role: "ANSYS Fluent · Viscous vs. Inviscid CFD", date: "2026",
+      title: "Supersonic Airfoil Viscous CFD Validation",
       img: "assets/ansys_cfd.webp", contain: true,
-      desc: "Set up an airflow mesh and ran a supersonic pressure simulation in ANSYS Fluent to visualize sharp shockwaves around a high-speed airfoil.",
-      prob: "At supersonic speeds, sudden shockwaves create huge pressure spikes that add drag and stress the wing structure.",
-      built: "Prepared the airfoil shape, built the fluid mesh, set airflow boundary conditions, and ran the solver in ANSYS Fluent.",
-      res: "Clearly mapped the supersonic shockwave pressure field from 68.3 kPa to 144.1 kPa for aerodynamic review."
+      desc: "Built a CFD mesh and ran a viscous supersonic flow simulation in ANSYS Fluent to compare real viscid shockwave and pressure behavior directly against Keith's inviscid Excel model.",
+      prob: "Keith's reference Excel spreadsheet models supersonic airfoil flow as inviscid, which ignores air friction and boundary layers in real flight.",
+      built: "Modeled the supersonic airfoil domain, generated a fine boundary-layer mesh, and solved viscous compressible flow in ANSYS Fluent to benchmark directly against the inviscid Excel numbers.",
+      res: "Captured the real viscous shockwave pressure field from 68.3 kPa to 144.1 kPa, showing exactly where viscid effects diverge from inviscid spreadsheet predictions."
     },
     aeroforge: {
       role: "Aircraft Design · Local AI", date: "2026",
