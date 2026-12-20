@@ -1081,49 +1081,31 @@
     .fact-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 0; }
     .fact-cell:last-child { border-bottom: none; }
   }
-  .doc-list {
+  .bottom-nav {
     display: flex;
-    flex-direction: column;
-  }
-  .doc-row {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 11px 0;
-    border: none;
-    border-bottom: 1px solid var(--line);
-    background: transparent;
-    text-align: left;
-    text-decoration: none;
+    gap: 18px;
+    padding: 24px 0 44px;
+    border-top: 1px solid var(--line);
+  }
+  .bottom-nav a,
+  .bottom-nav button {
     font-family: inherit;
-    cursor: pointer;
-    transition: padding-left 0.15s ease, color 0.15s ease;
-  }
-  .doc-row:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
-  .doc-row:first-child {
-    padding-top: 2px;
-  }
-  .doc-row-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .doc-row-meta {
-    font-size: 12px;
-    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
     white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.15s ease;
   }
-  .doc-row:hover {
-    padding-left: 5px;
-  }
-  .doc-row:hover .doc-row-title,
-  .doc-row:hover .doc-row-meta {
-    color: #0f2942;
+  .bottom-nav a:hover,
+  .bottom-nav button:hover {
+    color: #0f172a;
   }
 </style>
 </head>
@@ -1417,48 +1399,14 @@
   </section>
 
   <!-- DOCUMENTS & CONTACT -->
-  <section id="contact">
-    <div class="sec-head">
-      <h2>Documents &amp; Contact</h2>
-    </div>
-    <div class="software-grid">
-      <div class="sw-box">
-        <h3>Documents</h3>
-        <div class="doc-list">
-          <button type="button" class="doc-row" data-doc-preview="resume">
-            <span class="doc-row-title">Resume</span>
-            <span class="doc-row-meta mono">1-Page PDF &nearr;</span>
-          </button>
-          <button type="button" class="doc-row" data-doc-preview="cv">
-            <span class="doc-row-title">Curriculum Vitae</span>
-            <span class="doc-row-meta mono">5-Page PDF &nearr;</span>
-          </button>
-          <button type="button" class="doc-row" data-doc-preview="portfolio">
-            <span class="doc-row-title">Engineering Portfolio</span>
-            <span class="doc-row-meta mono">9-Page PDF &nearr;</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="sw-box">
-        <h3>Contact</h3>
-        <div class="doc-list">
-          <a href="mailto:vonharlrian.madjos@gmail.com" class="doc-row">
-            <span class="doc-row-title">Email</span>
-            <span class="doc-row-meta mono">vonharlrian.madjos@gmail.com &nearr;</span>
-          </a>
-          <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener" class="doc-row">
-            <span class="doc-row-title">LinkedIn</span>
-            <span class="doc-row-meta mono">von-harl-rian-b-madjos &nearr;</span>
-          </a>
-          <a href="https://github.com/VonMAd" target="_blank" rel="noopener" class="doc-row">
-            <span class="doc-row-title">GitHub</span>
-            <span class="doc-row-meta mono">github.com/VonMAd &nearr;</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <nav class="bottom-nav" aria-label="Documents and contact">
+    <button type="button" data-doc-preview="resume">Resume</button>
+    <button type="button" data-doc-preview="cv">CV</button>
+    <button type="button" data-doc-preview="portfolio">Portfolio</button>
+    <a href="mailto:vonharlrian.madjos@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/VonMAd" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 </main>
 
 <!-- Project Detail Modal -->
