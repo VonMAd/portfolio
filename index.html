@@ -9,6 +9,15 @@
 <link rel="preload" as="image" href="assets/hero_aircraft_banner.webp">
 <link rel="preload" as="image" href="assets/profile_photo.webp">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  window.addEventListener("load", () => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+  window.addEventListener("pageshow", () => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
+</script>
 <style>
   :root {
     --bg: #ffffff;
@@ -1978,6 +1987,17 @@
   });
 
   renderCerts();
+
+  // Smooth section navigation without adding sticky #hash to URL
+  document.querySelectorAll('.nav a[href^="#"]').forEach(link => {
+    link.addEventListener("click", e => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
 
   // Smooth scroll-reveal animation across sections, cards, and boxes
   const revealTargets = document.querySelectorAll("main section, .work-card, .prop-thumb, .research-box, .sw-box");
