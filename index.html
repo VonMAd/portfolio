@@ -1081,6 +1081,45 @@
     .fact-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 12px 0; }
     .fact-cell:last-child { border-bottom: none; }
   }
+  .end-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 28px;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .end-links a,
+  .end-links button {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 8px 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .end-links a:hover,
+  .end-links button:hover {
+    background: #f8fafc;
+    color: var(--ink);
+    border-color: #94a3b8;
+  }
+  .end-links button.primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .end-links button.primary:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
@@ -1095,13 +1134,6 @@
       <a href="#achievements">Achievements</a>
       <a href="#certificates">Certificates</a>
       <a href="#software-used">Tools</a>
-      <span class="nav-sep" aria-hidden="true"></span>
-      <button type="button" class="dl-btn primary" data-doc-preview="resume">Resume</button>
-      <button type="button" class="dl-btn" data-doc-preview="cv">CV</button>
-      <button type="button" class="dl-btn" data-doc-preview="portfolio">Portfolio</button>
-      <a href="mailto:vonharlrian.madjos@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/VonMAd" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
@@ -1376,6 +1408,15 @@
           <span class="sw-pill"><img src="assets/logos/sw/arduino.svg" class="sw-icon" alt="">Electrical Wiring &amp; Bench Testing</span>
         </div>
       </div>
+    </div>
+
+    <div class="end-links" aria-label="Documents and contact">
+      <button type="button" class="primary" data-doc-preview="resume">Resume</button>
+      <button type="button" data-doc-preview="cv">CV</button>
+      <button type="button" data-doc-preview="portfolio">Portfolio</button>
+      <a href="mailto:vonharlrian.madjos@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/VonMAd" target="_blank" rel="noopener">GitHub</a>
     </div>
   </section>
 </main>
