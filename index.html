@@ -380,6 +380,39 @@
   }
   #modelling-3d .sec-head h2::after { background: linear-gradient(90deg, #4338ca, #818cf8); }
 
+  #license .sec-head {
+    background: linear-gradient(125deg, #e6f4ee 0%, #f3fbf7 55%, #ffffff 100%);
+    box-shadow: inset 0 0 0 1px rgba(4, 120, 87, 0.12);
+  }
+  #license .sec-head h2::after { background: linear-gradient(90deg, #047857, #10b981); }
+  .license-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+  .license-seal {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .license-body { flex: 1; }
+  .license-body h3 {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .license-meta {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
   #certificates .sec-head {
     background: linear-gradient(125deg, #fef3e2 0%, #fffaf2 55%, #ffffff 100%);
     box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.12);
@@ -1096,6 +1129,7 @@
       <a href="#aircraft-design">Aircraft</a>
       <a href="#drone-design">Drone</a>
       <a href="#modelling-3d">Powerplant</a>
+      <a href="#license">License</a>
       <a href="#certificates">Certificates</a>
       <a href="#software-used">Tools</a>
       <span class="nav-sep" aria-hidden="true"></span>
@@ -1113,6 +1147,7 @@
     <a href="#aircraft-design">Aircraft Design</a>
     <a href="#drone-design">Propeller &amp; Drone Design</a>
     <a href="#modelling-3d">Aircraft Powerplant</a>
+    <a href="#license">License</a>
     <a href="#certificates">Certificates</a>
     <a href="#software-used">Software &amp; Tools</a>
     <a href="#resume-preview" data-doc-preview="resume">Resume PDF</a>
@@ -1302,7 +1337,25 @@
     <div class="work-grid single-feature" id="grid-3d"></div>
   </section>
 
-  <!-- 07 / CERTIFICATES -->
+  <!-- LICENSE -->
+  <section id="license">
+    <div class="sec-head">
+      <h2>License</h2>
+    </div>
+    <div class="license-card">
+      <img src="assets/logos/prc.svg" alt="Professional Regulation Commission Philippines" class="license-seal">
+      <div class="license-body">
+        <h3>Licensed Aeronautical Engineer</h3>
+        <div class="license-meta mono">Professional Regulation Commission Philippines &middot; AELE 2026 &middot; 89.45% Overall Rating &middot; Nov 2026</div>
+      </div>
+    </div>
+    <div class="cert-row" style="border-bottom:none; padding:10px 4px 0;">
+      <span><strong>Language Proficiencies:</strong> TOEIC English Score 815 &middot; JLPT N5 Japanese Proficiency Passer 2023</span>
+      <span class="mono">Verified</span>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
   <section id="certificates">
     <div class="sec-head">
       <h2>Certificates</h2>
@@ -1319,12 +1372,6 @@
     </div>
 
     <div class="cert-grid" id="cert-grid"></div>
-
-    <div style="margin-top:28px; border-top:1px solid var(--line); padding-top:20px;">
-      <div class="mono" style="font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Additional Licensure &amp; Language Scores</div>
-      <div class="cert-row"><span>PRC Licensed Aeronautical Engineer &middot; AELE 2026 &middot; 89.45% Overall Rating</span><span class="mono">Nov 2026</span></div>
-      <div class="cert-row" style="border-bottom:none;"><span>TOEIC English Proficiency Score 815 &middot; JLPT N5 Japanese Proficiency Passer 2023</span><span class="mono">Verified</span></div>
-    </div>
   </section>
 
   <!-- 08 / SOFTWARE USED -->
