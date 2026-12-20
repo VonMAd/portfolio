@@ -697,12 +697,46 @@
   .sw-pill {
     background: #ffffff;
     border: 1px solid var(--line);
-    padding: 5px 10px;
+    padding: 6px 11px;
     font-size: 12.5px;
     color: var(--ink);
-    border-radius: 3px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .sw-pill:hover {
+    border-color: var(--ink);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   }
   .sw-pill strong { font-weight: 600; }
+  .sw-icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+  }
+  .work-grid.single-feature {
+    grid-template-columns: 1fr;
+  }
+  .work-grid.single-feature .work-card {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
+  }
+  .work-grid.single-feature .work-img-wrap {
+    border-bottom: none;
+    border-right: 1px solid var(--line);
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 290px;
+  }
+  @media (max-width: 780px) {
+    .work-grid.single-feature .work-card { grid-template-columns: 1fr; }
+    .work-grid.single-feature .work-img-wrap { border-right: none; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; min-height: 0; }
+  }
 
   /* Modals */
   .modal-bg {
@@ -960,7 +994,7 @@
       <div>
         <div class="work-card" data-project="dmaic">
           <div class="work-img-wrap" style="height:210px;">
-            <img src="assets/dmaic_pareto.svg" alt="Lean Six Sigma DMAIC Pareto Chart" class="contain">
+            <img src="assets/dmaic_pareto.svg?v=2" alt="Lean Six Sigma DMAIC Pareto Chart" class="contain">
           </div>
           <div class="work-body">
             <div class="work-meta mono"><span>Lean Six Sigma Green Belt</span><span>May 2026</span></div>
@@ -1096,7 +1130,7 @@
     <p class="sec-intro">
       Detailed 3D mechanical models built in SOLIDWORKS and Fusion 360, designed to move cleanly, print reliably, and explain complex machines at a glance.
     </p>
-    <div class="work-grid" id="grid-3d"></div>
+    <div class="work-grid single-feature" id="grid-3d"></div>
     <div class="award-strip">
       <strong>SolidWorks Model Mania Champion, January 2024:</strong> Won <strong>1st Place out of 20 universities</strong>, proving fast, accurate 3D modeling and quick live design edits under strict competition time limits.
     </div>
@@ -1142,51 +1176,51 @@
       <div class="sw-box">
         <h3>CAD, Aerodynamics &amp; Engineering Simulation</h3>
         <div class="sw-pills">
-          <span class="sw-pill"><strong>SOLIDWORKS</strong> Champion</span>
-          <span class="sw-pill"><strong>Autodesk Fusion 360</strong></span>
-          <span class="sw-pill">AutoCAD</span>
-          <span class="sw-pill"><strong>ANSYS Fluent / CFD</strong></span>
-          <span class="sw-pill">XFLR5</span>
-          <span class="sw-pill">OpenVSP / VSPAERO</span>
+          <span class="sw-pill"><img src="assets/logos/sw/solidworks.svg" class="sw-icon" alt=""><strong>SOLIDWORKS</strong> Champion</span>
+          <span class="sw-pill"><img src="assets/logos/sw/fusion360.svg" class="sw-icon" alt=""><strong>Autodesk Fusion 360</strong></span>
+          <span class="sw-pill"><img src="assets/logos/sw/autocad.svg" class="sw-icon" alt="">AutoCAD</span>
+          <span class="sw-pill"><img src="assets/logos/sw/ansys.svg" class="sw-icon" alt=""><strong>ANSYS Fluent / CFD</strong></span>
+          <span class="sw-pill"><img src="assets/logos/sw/xflr5.svg" class="sw-icon" alt="">XFLR5</span>
+          <span class="sw-pill"><img src="assets/logos/sw/openvsp.svg" class="sw-icon" alt="">OpenVSP / VSPAERO</span>
         </div>
       </div>
 
       <div class="sw-box">
         <h3>3D Printing &amp; Additive Manufacturing</h3>
         <div class="sw-pills">
-          <span class="sw-pill"><strong>Ultimaker Cura</strong></span>
-          <span class="sw-pill">OrcaSlicer</span>
-          <span class="sw-pill">Bambu Studio</span>
-          <span class="sw-pill">Creality Print</span>
-          <span class="sw-pill">Creality Ender 3 V3 KE</span>
-          <span class="sw-pill">ASA / PLA / PETG / TPU</span>
+          <span class="sw-pill"><img src="assets/logos/sw/cura.svg" class="sw-icon" alt=""><strong>Ultimaker Cura</strong></span>
+          <span class="sw-pill"><img src="assets/logos/sw/orcaslicer.svg" class="sw-icon" alt="">OrcaSlicer</span>
+          <span class="sw-pill"><img src="assets/logos/sw/bambulab.svg" class="sw-icon" alt="">Bambu Studio</span>
+          <span class="sw-pill"><img src="assets/logos/sw/creality.svg" class="sw-icon" alt="">Creality Print</span>
+          <span class="sw-pill"><img src="assets/logos/sw/creality.svg" class="sw-icon" alt="">Creality Ender 3 V3 KE</span>
+          <span class="sw-pill"><img src="assets/logos/sw/filament.svg" class="sw-icon" alt="">ASA / PLA / PETG / TPU</span>
         </div>
       </div>
 
       <div class="sw-box">
         <h3>Aviation MRO, Quality &amp; Data Analytics</h3>
         <div class="sw-pills">
-          <span class="sw-pill"><strong>Traxx</strong> MRO Logistics</span>
-          <span class="sw-pill"><strong>Qscan App</strong> Inspections</span>
-          <span class="sw-pill">Microsoft SharePoint</span>
-          <span class="sw-pill"><strong>Power BI</strong></span>
-          <span class="sw-pill">Microsoft Excel / Word / Outlook</span>
-          <span class="sw-pill">DMAIC / Lean Six Sigma</span>
+          <span class="sw-pill"><img src="assets/logos/sw/traxx.svg" class="sw-icon" alt=""><strong>Traxx</strong> MRO Logistics</span>
+          <span class="sw-pill"><img src="assets/logos/sw/qscan.svg" class="sw-icon" alt=""><strong>Qscan App</strong> Inspections</span>
+          <span class="sw-pill"><img src="assets/logos/sw/sharepoint.svg" class="sw-icon" alt="">Microsoft SharePoint</span>
+          <span class="sw-pill"><img src="assets/logos/sw/powerbi.svg" class="sw-icon" alt=""><strong>Power BI</strong></span>
+          <span class="sw-pill"><img src="assets/logos/sw/excel.svg" class="sw-icon" alt="">Microsoft Excel / Word / Outlook</span>
+          <span class="sw-pill"><img src="assets/logos/sw/lss.svg" class="sw-icon" alt="">DMAIC / Lean Six Sigma</span>
         </div>
       </div>
 
       <div class="sw-box">
         <h3>Software Engineering, Local LLMs &amp; Embedded</h3>
         <div class="sw-pills">
-          <span class="sw-pill"><strong>Python</strong></span>
-          <span class="sw-pill">FastAPI</span>
-          <span class="sw-pill">HTML / CSS / JavaScript</span>
-          <span class="sw-pill">Docker</span>
-          <span class="sw-pill">Git &amp; GitHub Pages</span>
-          <span class="sw-pill">Google Colab SFT / DPO</span>
-          <span class="sw-pill">Ollama / LM Studio / llama.cpp GGUF</span>
-          <span class="sw-pill">MCP &amp; Agent Skills</span>
-          <span class="sw-pill">Arduino IDE / UNO / BLDC</span>
+          <span class="sw-pill"><img src="assets/logos/sw/python.svg" class="sw-icon" alt=""><strong>Python</strong></span>
+          <span class="sw-pill"><img src="assets/logos/sw/fastapi.svg" class="sw-icon" alt="">FastAPI</span>
+          <span class="sw-pill"><img src="assets/logos/sw/javascript.svg" class="sw-icon" alt="">HTML / CSS / JavaScript</span>
+          <span class="sw-pill"><img src="assets/logos/sw/docker.svg" class="sw-icon" alt="">Docker</span>
+          <span class="sw-pill"><img src="assets/logos/sw/github.svg" class="sw-icon" alt="">Git &amp; GitHub Pages</span>
+          <span class="sw-pill"><img src="assets/logos/sw/colab.svg" class="sw-icon" alt="">Google Colab SFT / DPO</span>
+          <span class="sw-pill"><img src="assets/logos/sw/ollama.svg" class="sw-icon" alt="">Ollama / LM Studio / llama.cpp GGUF</span>
+          <span class="sw-pill"><img src="assets/logos/sw/mcp.svg" class="sw-icon" alt="">MCP &amp; Agent Skills</span>
+          <span class="sw-pill"><img src="assets/logos/sw/arduino.svg" class="sw-icon" alt="">Arduino IDE / UNO / BLDC</span>
         </div>
       </div>
     </div>
@@ -1266,7 +1300,7 @@
     dmaic: {
       role: "Lean Six Sigma Green Belt", date: "May 2026",
       title: "DMAIC Onboarding Cycle-Time Case Study",
-      img: "assets/dmaic_pareto.svg", contain: true,
+      img: "assets/dmaic_pareto.svg?v=2", contain: true,
       desc: "Reviewed 500 delay records to find the biggest bottleneck, 20.2% late IT setup, and built a step-by-step fix plan to cut onboarding from 28 days down to 20.",
       prob: "New-hire onboarding averaged 28 days instead of the 20-day goal, wasting about 200 workdays every month.",
       built: "Sorted 500 real delay records with Pareto charts, fishbone diagrams, and 5-Whys to pinpoint the top 5 causes of slow onboarding.",
@@ -1329,7 +1363,7 @@
     llm_pipeline: {
       role: "Model Fine-Tuning · 8 GB GPU", date: "2026",
       title: "Custom 7B AI Model Fine-Tuning Pipeline",
-      img: "assets/llm_sft_dpo_pipeline.svg", contain: true,
+      img: "assets/llm_sft_dpo_pipeline.svg?v=2", contain: true,
       desc: "Trained and compressed a custom 7-billion-parameter AI model in Google Colab so it edits technical writing accurately offline on an 8 GB GPU.",
       prob: "Standard AI models write repetitive text and often lose numbers or citations when shrunk to fit on a normal 8 GB graphics card.",
       built: "Ran a full two-stage SFT and DPO training pipeline in Google Colab, compressed the model to GGUF Q6_K, and tested speed on an RTX 5060.",
@@ -1338,7 +1372,7 @@
     ml_imatrix: {
       role: "Model Compression · Quality Testing", date: "2026",
       title: "12B AI Compression & Auto-Check System",
-      img: "assets/ml_imatrix_benchmark.svg", contain: true,
+      img: "assets/ml_imatrix_benchmark.svg?v=2", contain: true,
       desc: "Used smarter 48-block imatrix compression plus an instant rule checker to raise accuracy from 57.1% to 98.4% at 43.2 words/sec on an 8 GB GPU.",
       prob: "Shrinking a 12B AI model the standard way cut its fact accuracy to 57.1%, dropped citations, and broke 72% of physics symbols.",
       built: "Re-compressed the model using an academic importance matrix on CUDA and added a fast sub-millisecond auto-fixer verified by 49 automated tests.",
@@ -1347,7 +1381,7 @@
     ml_local_stack: {
       role: "Local AI System · 8 GB GPU", date: "2026",
       title: "Dual-Model Offline AI Workstation",
-      img: "assets/ml_local_stack_arch.svg", contain: true,
+      img: "assets/ml_local_stack_arch.svg?v=2", contain: true,
       desc: "Built a smart GPU switcher that runs both a 35B reasoning model and a 12B specialist model on one 8 GB card, with a 6.9 ms file cache.",
       prob: "Trying to run a huge 35B AI model and a 12B specialist model on one 8 GB GPU crashes memory and wastes paid cloud tokens.",
       built: "Created an automatic single-port GPU switcher, a FastMCP local tool server, and a file-hash cache so unchanged documents take 0 tokens.",
@@ -1391,15 +1425,6 @@
       prob: "Real jet engines are sealed in metal shells, so students cannot see how the fan, compressor, and turbine spin together inside.",
       built: "Designed open cutaway windows with clean spinning clearances, wired a safe DC wall-adapter drive through the base, and created a parts guide.",
       res: "Built a working motorized cutaway jet engine that spins smoothly without scraping during live demos."
-    },
-    propeller_cad: {
-      role: "Autodesk Fusion 360 · 4-Variant CAD", date: "2025 to 2026",
-      title: "4-Variant NACA 4412 UAV Propeller CAD Suite",
-      img: "assets/cad_propeller_4variants.webp?v=2", contain: true,
-      desc: "Designed all four 9-inch propeller shapes covering 180°, 30°, 60°, and 90° in Fusion 360 with safe 1.6 mm blade tips and snug 5 g steel counterweight pockets.",
-      prob: "3D-printed uneven drone blades snap at thin tips or shake violently unless balance weights and wall thickness are modeled cleanly.",
-      built: "Picked the NACA 4412 airfoil in XFLR5, modeled all four twisted rotors in Fusion 360 with built-in weight slots, and printed them solid in ASA.",
-      res: "All four prototypes survived 180 high-speed bench runs up to 4,000 RPM and produced NASA-cited results."
     }
   };
 
@@ -1443,7 +1468,7 @@
   ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
   ["aeroforge", "llm_pipeline", "ml_imatrix", "ml_local_stack"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
   ["harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
-  ["turbofan", "propeller_cad"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
+  ["turbofan"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
   // Mobile Menu Toggle
   const menuBtn = document.getElementById("menu-toggle");
@@ -1591,7 +1616,7 @@
       title: "ROTC Honor Medal Awardee",
       issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
       code: "Honor Medal Awardee · 2023",
-      img: "assets/certificates/cert_rotc_honor.webp"
+      img: "assets/certificates/cert_rotc_honor.webp?v=2"
     },
     {
       cat: "quality", catLabel: "AI Certification", date: "Dec 13, 2026", orient: "landscape",
