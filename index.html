@@ -297,21 +297,19 @@
   }
   .sec-head {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 14px;
-    gap: 16px;
+    align-items: center;
+    padding: 2px 0 12px 14px;
+    border-left: 4px solid #0f2942;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 18px;
   }
   .sec-head h2 {
     font-family: "Newsreader", Georgia, serif;
-    font-size: 1.9rem;
-    font-weight: 400;
+    font-size: clamp(1.85rem, 3vw, 2.25rem);
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.15;
     letter-spacing: -0.02em;
-  }
-  .sec-num {
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
   }
   .sec-intro {
     color: var(--ink-2);
@@ -1038,8 +1036,7 @@
   <!-- 01 / INDUSTRY EXPERIENCE -->
   <section id="experience">
     <div class="sec-head">
-      <h2>Industry Experience</h2>
-      <span class="sec-num mono">01 / EXPERIENCE</span>
+      <h2>Experience</h2>
     </div>
 
     <div class="exp-block">
@@ -1069,7 +1066,6 @@
   <section id="aircraft-design">
     <div class="sec-head">
       <h2>Aircraft Design</h2>
-      <span class="sec-num mono">02 / AIRCRAFT DESIGN</span>
     </div>
     <p class="sec-intro">
       Real fixed-wing builds and airflow studies covering RC plane sizing and flight testing, full-scale riveted aluminum wings, and supersonic shockwave simulation.
@@ -1081,7 +1077,6 @@
   <section id="drone-design">
     <div class="sec-head">
       <h2>Propeller &amp; Drone Design</h2>
-      <span class="sec-num mono">03 / PROPELLER &amp; DRONE</span>
     </div>
     <p class="sec-intro">
       NASA-cited asymmetrical propeller design and bench testing, custom 3D-printed multirotor frame design, and visual breakdowns of quadcopter hardware.
@@ -1158,8 +1153,7 @@
   <!-- 04 / MACHINE LEARNING & LOCAL AI -->
   <section id="ml-ai">
     <div class="sec-head">
-      <h2>Machine Learning &amp; Local AI Systems</h2>
-      <span class="sec-num mono">04 / MACHINE LEARNING</span>
+      <h2>Machine Learning &amp; Local AI</h2>
     </div>
     <p class="sec-intro">
       Practical AI models and tools that run 100% offline on a regular 8 GB RTX 5060 GPU, built to stay accurate on numbers, keep private files off the cloud, and cut API costs to zero.
@@ -1170,8 +1164,7 @@
   <!-- 05 / SOFTWARE DESIGN -->
   <section id="software-design">
     <div class="sec-head">
-      <h2>Software Design &amp; Offline Web Apps</h2>
-      <span class="sec-num mono">05 / SOFTWARE DESIGN</span>
+      <h2>Software &amp; Web Apps</h2>
     </div>
     <p class="sec-intro">
       Fast, free single-file web apps that work completely offline in any browser with zero ads, zero logins, and clean local progress tracking.
@@ -1182,8 +1175,7 @@
   <!-- 06 / 3D MODELLING DESIGNS -->
   <section id="modelling-3d">
     <div class="sec-head">
-      <h2>3D Modelling Designs</h2>
-      <span class="sec-num mono">06 / 3D MODELLING</span>
+      <h2>3D Modelling</h2>
     </div>
     <p class="sec-intro">
       Detailed 3D mechanical models built in SOLIDWORKS and Fusion 360, designed to move cleanly, print reliably, and explain complex machines at a glance.
@@ -1197,8 +1189,7 @@
   <!-- 07 / CERTIFICATES -->
   <section id="certificates">
     <div class="sec-head">
-      <h2>Certificates &amp; Verified Credentials</h2>
-      <span class="sec-num mono">07 / CERTIFICATES</span>
+      <h2>Certificates</h2>
     </div>
     <p class="sec-intro">
       Official aviation airworthiness, commercial MRO, peer-reviewed research, Lean Six Sigma, occupational safety, and analytics certificates. Click any certificate to inspect the full-resolution document.
@@ -1223,8 +1214,7 @@
   <!-- 08 / SOFTWARE USED -->
   <section id="software-used">
     <div class="sec-head">
-      <h2>Software Used &amp; Technical Stack</h2>
-      <span class="sec-num mono">08 / SOFTWARE USED</span>
+      <h2>Software &amp; Tools</h2>
     </div>
     <p class="sec-intro">
       Engineering CAD/CAE packages, FDM additive manufacturing slicers, commercial aviation MRO platforms, and software/AI development tools actively used across these projects.
