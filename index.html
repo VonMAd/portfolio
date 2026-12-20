@@ -6,6 +6,8 @@
 <title>Von Harl Rian B. Madjos | Aeronautical Engineering Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hero_aircraft_banner.webp">
+<link rel="preload" as="image" href="assets/profile_photo.webp">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1116,28 +1118,28 @@
       <div class="prop-gallery">
         <div class="prop-thumbs" id="prop-thumbs">
           <button type="button" class="prop-thumb" data-prop="90">
-            <img src="assets/hd_propeller_90deg.webp" alt="90-degree propeller" decoding="async">
+            <img src="assets/hd_propeller_90deg.webp" alt="90-degree propeller" loading="lazy" decoding="async">
             <div class="prop-thumb-body">
               <strong>90&deg; Asymmetrical Prototype</strong>
               <span class="mono">+8% Lift/W &middot; 8.50 kg/kW &middot; 73.19 dBA at 2k RPM</span>
             </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="60">
-            <img src="assets/hd_propeller_60deg.webp" alt="60-degree propeller" decoding="async">
+            <img src="assets/hd_propeller_60deg.webp" alt="60-degree propeller" loading="lazy" decoding="async">
             <div class="prop-thumb-body">
               <strong>60&deg; Asymmetrical Prototype</strong>
               <span class="mono">5 g Counterweight &middot; 75.10 dBA at 2k RPM</span>
             </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="30">
-            <img src="assets/hd_propeller_30deg.webp" alt="30-degree propeller" decoding="async">
+            <img src="assets/hd_propeller_30deg.webp" alt="30-degree propeller" loading="lazy" decoding="async">
             <div class="prop-thumb-body">
               <strong>30&deg; Asymmetrical Prototype</strong>
               <span class="mono">Tight Sector Angle &middot; 74.77 dBA at 2k RPM</span>
             </div>
           </button>
           <button type="button" class="prop-thumb" data-prop="180">
-            <img src="assets/hd_propeller_180deg.webp" alt="180-degree baseline propeller" decoding="async">
+            <img src="assets/hd_propeller_180deg.webp" alt="180-degree baseline propeller" loading="lazy" decoding="async">
             <div class="prop-thumb-body">
               <strong>180&deg; Symmetrical Control</strong>
               <span class="mono">Quietest Baseline &middot; 71.49 dBA &middot; 11.7 g ASA</span>
@@ -1158,7 +1160,7 @@
         </div>
         <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab;">
           <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-          <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" decoding="async" style="transition:opacity 0.15s ease;">
+          <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
           <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
         <div class="flip-dots mono" id="flip-dots"></div>
@@ -1491,7 +1493,7 @@
     el.className = "work-card";
     el.innerHTML = `
       <div class="work-img-wrap">
-        <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" decoding="async">
+        <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" loading="lazy" decoding="async">
       </div>
       <div class="work-body">
         <div class="work-meta mono"><span>${p.role}</span><span>${p.date}</span></div>
@@ -1775,7 +1777,7 @@
       const el = document.createElement("article");
       el.className = "cert-card";
       el.innerHTML = `
-        <div class="cert-thumb-wrap ${c.orient}"><img src="${c.img}" alt="${c.title}" loading="lazy"></div>
+        <div class="cert-thumb-wrap ${c.orient}"><img src="${c.img}" alt="${c.title}" loading="lazy" decoding="async"></div>
         <div class="cert-card-body">
           <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
           <h3>${c.title}</h3>
