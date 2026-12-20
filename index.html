@@ -1101,6 +1101,7 @@
     <a href="#aircraft-design">Aircraft Design</a>
     <a href="#modelling-3d">Aircraft Powerplant</a>
     <a href="#license">License</a>
+    <a href="#achievements">Achievements</a>
     <a href="#certificates">Certificates</a>
     <a href="#software-used">Software &amp; Tools</a>
     <a href="#resume-preview" data-doc-preview="resume">Resume PDF</a>
@@ -1321,19 +1322,27 @@
     </div>
   </section>
 
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="sec-head">
+      <h2>Achievements</h2>
+    </div>
+    <div class="work-grid" id="achievements-grid"></div>
+  </section>
+
   <!-- CERTIFICATES -->
   <section id="certificates">
     <div class="sec-head">
       <h2>Certificates</h2>
     </div>
     <p class="sec-intro">
-      Official aviation airworthiness, commercial MRO, peer-reviewed research, Lean Six Sigma, occupational safety, and analytics certificates. Click any certificate to inspect the full-resolution document.
+      Verified research, commercial MRO, aviation airworthiness, Lean Six Sigma, occupational safety, and AI certificates ranked by novelty. Click any certificate to inspect the full-resolution document.
     </p>
 
     <div class="tabs" id="cert-tabs">
-      <button class="tab active" data-cert-filter="all">All Certificates &amp; Honors &middot; 16</button>
+      <button class="tab active" data-cert-filter="all">All Certificates &middot; 14</button>
       <button class="tab" data-cert-filter="aviation">Aviation &amp; Airworthiness &middot; 6</button>
-      <button class="tab" data-cert-filter="industry">Industry, Research &amp; Honors &middot; 4</button>
+      <button class="tab" data-cert-filter="industry">Research &amp; MRO &middot; 2</button>
       <button class="tab" data-cert-filter="quality">Quality, Safety &amp; AI &middot; 6</button>
     </div>
 
@@ -1646,7 +1655,50 @@
     if (Math.abs(dx) > 40) setFlipPage(dx < 0 ? currentPage + 1 : currentPage - 1);
   });
 
-  // Verified Certificates & Honors Ranked by Novelty and Competitive Prestige
+  // Dedicated Achievements (Honors & Awards)
+  const achievementItems = [
+    {
+      catLabel: "CAD Competition Honor", date: "Jan 2024", orient: "landscape",
+      title: "SolidWorks Model Mania: Academe 3 Champion",
+      issuer: "SOLIDWORKS / Computrends · 1st Place out of 20 Universities",
+      code: "PATTS College of Aeronautics Champion Team",
+      img: "assets/certificates/cert_solidworks_champion.webp"
+    },
+    {
+      catLabel: "Leadership Honor", date: "Mar 2023", orient: "landscape",
+      title: "ROTC Honor Medal Awardee",
+      issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
+      code: "India Squad · Honor Medal Awardee · 2023",
+      img: "assets/certificates/cert_rotc_honor.webp?v=3"
+    }
+  ];
+
+  const achGrid = document.getElementById("achievements-grid");
+  achievementItems.forEach(c => {
+    const el = document.createElement("article");
+    el.className = "cert-card";
+    el.innerHTML = `
+      <div class="cert-thumb-wrap ${c.orient}"><img src="${c.img}" alt="${c.title}" loading="lazy" decoding="async"></div>
+      <div class="cert-card-body">
+        <div class="cert-cat mono">${c.catLabel} &middot; ${c.date}</div>
+        <h3>${c.title}</h3>
+        <div class="cert-issuer">${c.issuer}</div>
+        <div class="cert-code mono">${c.code}</div>
+      </div>
+    `;
+    el.addEventListener("click", () => {
+      document.getElementById("cm-meta").textContent = `${c.catLabel} · ${c.date}`;
+      document.getElementById("cm-title").textContent = c.title;
+      document.getElementById("cm-img").src = c.img;
+      document.getElementById("cm-img").alt = c.title;
+      document.getElementById("cm-issuer").textContent = c.issuer;
+      document.getElementById("cm-code").textContent = c.code;
+      document.getElementById("cert-modal-bg").classList.add("open");
+    });
+    achGrid.appendChild(el);
+  });
+
+  // Verified Certificates Ranked by Novelty and Industry Prestige (14 Certificates)
   const certItems = [
     {
       cat: "industry", catLabel: "Peer-Reviewed Research", date: "Jun 20, 2026", orient: "landscape",
@@ -1656,25 +1708,11 @@
       img: "assets/certificates/cert_ijmrap_publication.webp"
     },
     {
-      cat: "industry", catLabel: "CAD Competition Honor", date: "Jan 2024", orient: "landscape",
-      title: "SolidWorks Model Mania: Academe 3 Champion",
-      issuer: "SOLIDWORKS / Computrends · 1st Place out of 20 Universities",
-      code: "PATTS College of Aeronautics Champion Team",
-      img: "assets/certificates/cert_solidworks_champion.webp"
-    },
-    {
       cat: "industry", catLabel: "Industry MRO", date: "Apr 30, 2026", orient: "portrait",
       title: "Lufthansa Technik Philippines 420-Hour OJT Certification",
       issuer: "Lufthansa Technik Philippines, Inc. · Material Management Dept.",
       code: "Feb 10 to Apr 30, 2026",
       img: "assets/certificates/cert_lufthansa_ojt.webp"
-    },
-    {
-      cat: "industry", catLabel: "Leadership Honor", date: "Mar 2023", orient: "landscape",
-      title: "ROTC Honor Medal Awardee",
-      issuer: "PATTS College of Aeronautics · Top 7 of 1,000 Cadets",
-      code: "India Squad · Honor Medal Awardee · 2023",
-      img: "assets/certificates/cert_rotc_honor.webp?v=3"
     },
     {
       cat: "aviation", catLabel: "Airworthiness", date: "Mar 16, 2026", orient: "portrait",
