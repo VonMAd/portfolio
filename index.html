@@ -118,11 +118,10 @@
     background-size: cover;
     background-position: right 42%;
     background-repeat: no-repeat;
-    border-bottom: 1px solid var(--line);
   }
   /* Intro */
   .intro {
-    padding: 58px 0 46px;
+    padding: 40px 0 12px;
     border-bottom: none;
   }
   .intro .btn:not(.solid):not([class*="tab-"]) {
@@ -291,10 +290,12 @@
 
   /* Sections */
   section {
-    padding: 60px 0;
+    padding: 36px 0;
     border-bottom: 1px solid var(--line);
     scroll-margin-top: 64px;
   }
+  main > section:first-child { padding-top: 24px; }
+  main > section:last-child { border-bottom: none; padding-bottom: 48px; }
   .sec-head {
     display: flex;
     align-items: center;
