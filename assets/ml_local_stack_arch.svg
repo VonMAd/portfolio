@@ -1,99 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
-  <defs>
-    <linearGradient id="bgAvionics" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B192C"/>
-      <stop offset="55%" stop-color="#112640"/>
-      <stop offset="100%" stop-color="#163252"/>
-    </linearGradient>
-    <linearGradient id="hubGlow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1E3A5F"/>
-      <stop offset="100%" stop-color="#152C4A"/>
-    </linearGradient>
-    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#38BDF8"/>
-    </linearGradient>
-    <linearGradient id="emeraldBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Outer Soft Frame -->
-  <rect width="960" height="540" fill="#EDF2F7"/>
-  <rect x="20" y="20" width="920" height="500" rx="14" fill="url(#bgAvionics)"/>
-
-  <!-- Subtle Technical Grid Lines -->
-  <line x1="20" y1="118" x2="940" y2="118" stroke="#244366" stroke-width="1"/>
-  <line x1="20" y1="448" x2="940" y2="448" stroke="#244366" stroke-width="1"/>
+  <!-- Clean Light Editorial Canvas -->
+  <rect width="960" height="540" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="912" height="492" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- Header -->
-  <text x="50" y="58" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#38BDF8" letter-spacing="1.4">OFFLINE AI WORKSTATION · SINGLE 8 GB GPU ORCHESTRATION</text>
-  <text x="50" y="92" font-family="Georgia, serif" font-size="25" font-weight="600" fill="#FFFFFF">Dual Model Local AI Architecture · Zero Cloud APIs</text>
-  <rect x="760" y="50" width="150" height="32" rx="16" fill="#1E3A5F" stroke="#F59E0B" stroke-width="1.2"/>
-  <circle cx="778" cy="66" r="4.5" fill="#FBBF24"/>
-  <text x="790" y="70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FEF3C7">RTX 5060 · 8 GB</text>
+  <text x="56" y="64" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#2563EB" letter-spacing="1.2">LOCAL AI SYSTEMS ARCHITECTURE · SINGLE 8 GB GPU</text>
+  <text x="56" y="96" font-family="Georgia, serif" font-size="24" font-weight="600" fill="#0F172A">Dual Model Offline AI Workstation</text>
+  <text x="904" y="94" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#475569">RTX 5060 · 8,151 MiB VRAM</text>
+  <line x1="56" y1="116" x2="904" y2="116" stroke="#E2E8F0" stroke-width="1.2"/>
 
-  <!-- Curved Signal Connectors -->
-  <path d="M 284 282 C 308 282, 312 282, 338 282" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
-  <polygon points="335,276 346,282 335,288" fill="#38BDF8"/>
+  <!-- Clean Orthogonal Connectors -->
+  <line x1="296" y1="268" x2="346" y2="268" stroke="#64748B" stroke-width="1.8"/>
+  <polygon points="344,263 354,268 344,273" fill="#64748B"/>
 
-  <path d="M 546 254 C 574 254, 574 212, 602 212" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
-  <polygon points="598,206 609,212 598,218" fill="#38BDF8"/>
+  <path d="M 546 244 H 572 V 202 H 596" fill="none" stroke="#2563EB" stroke-width="1.8"/>
+  <polygon points="594,197 604,202 594,207" fill="#2563EB"/>
 
-  <path d="M 546 310 C 574 310, 574 352, 602 352" fill="none" stroke="#34D399" stroke-width="2.5"/>
-  <polygon points="598,346 609,352 598,358" fill="#34D399"/>
+  <path d="M 546 292 H 572 V 334 H 596" fill="none" stroke="#0F766E" stroke-width="1.8"/>
+  <polygon points="594,329 604,334 594,339" fill="#0F766E"/>
 
-  <!-- Left Panel: Client & Cache Layer -->
-  <rect x="48" y="152" width="236" height="260" rx="12" fill="#152B46" stroke="#2B4D74" stroke-width="1.2"/>
-  <text x="68" y="180" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">TOOLS &amp; CACHE LAYER</text>
-  <text x="68" y="206" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Local Router &amp; UI</text>
+  <!-- Column 1: Client & Cache -->
+  <rect x="56" y="148" width="240" height="240" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="56" y="148" width="240" height="4" rx="2" fill="#475569"/>
+  <text x="74" y="178" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="#64748B">01 · CLIENT &amp; CACHE</text>
+  <text x="74" y="202" font-family="Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Local Tools &amp; UI</text>
 
-  <rect x="68" y="226" width="196" height="44" rx="8" fill="#0F2036" stroke="#2D5580"/>
-  <circle cx="84" cy="248" r="4.5" fill="#38BDF8"/>
-  <text x="98" y="245" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">Local AI MCP Server</text>
-  <text x="98" y="261" font-family="IBM Plex Mono, monospace" font-size="10" fill="#94A3B8">FastMCP tool bridge</text>
+  <rect x="74" y="218" width="204" height="44" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="86" y="237" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">FastMCP Tool Server</text>
+  <text x="86" y="253" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748B">Local agent routing</text>
 
-  <rect x="68" y="282" width="196" height="44" rx="8" fill="#0F2036" stroke="#059669"/>
-  <circle cx="84" cy="304" r="4.5" fill="#34D399"/>
-  <text x="98" y="301" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">SHA256 File Cache</text>
-  <text x="98" y="317" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6EE7B7">6.9 ms instant repeat</text>
+  <rect x="74" y="272" width="204" height="44" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="86" y="291" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">SHA256 File Cache</text>
+  <text x="86" y="307" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#0F766E">6.9 ms instant repeat</text>
 
-  <rect x="68" y="338" width="196" height="44" rx="8" fill="#0F2036" stroke="#D97706"/>
-  <circle cx="84" cy="360" r="4.5" fill="#FBBF24"/>
-  <text x="98" y="357" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">Workstation Web UI</text>
-  <text x="98" y="373" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FDE68A">Localhost port 8090</text>
+  <rect x="74" y="326" width="204" height="44" rx="5" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="86" y="345" font-family="Inter, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#0F172A">Workstation Web UI</text>
+  <text x="86" y="361" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#64748B">Localhost port 8090</text>
 
-  <!-- Center Hub: Smart GPU Switcher -->
-  <rect x="346" y="196" width="200" height="172" rx="14" fill="url(#hubGlow)" stroke="#F59E0B" stroke-width="2"/>
-  <rect x="366" y="214" width="160" height="22" rx="11" fill="#F59E0B"/>
-  <text x="446" y="229" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0B192C">PORT 8080 GUARDRAIL</text>
-  <text x="446" y="264" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="16.5" font-weight="700" fill="#FFFFFF">VRAM Switcher</text>
-  <text x="446" y="288" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#CBD5E1">Single model lock</text>
-  <text x="446" y="307" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#CBD5E1">Zero out of memory crashes</text>
-  <rect x="372" y="326" width="148" height="24" rx="6" fill="#0B192C"/>
-  <text x="446" y="342" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#FBBF24">8,151 MiB Budget</text>
+  <!-- Column 2: GPU Switcher -->
+  <rect x="354" y="186" width="192" height="164" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4"/>
+  <rect x="354" y="186" width="192" height="4" rx="2" fill="#1D4ED8"/>
+  <text x="450" y="216" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#1D4ED8">02 · PORT 8080</text>
+  <text x="450" y="244" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#0F172A">VRAM Switcher</text>
+  <text x="450" y="270" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#334155">Single model lock</text>
+  <text x="450" y="289" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#334155">Prevents memory crashes</text>
+  <line x1="378" y1="308" x2="522" y2="308" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="450" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#1E40AF">Zero Cloud API Fees</text>
 
-  <!-- Right Top: Engine A (35B MoE) -->
-  <rect x="610" y="148" width="302" height="124" rx="12" fill="#152B46" stroke="#38BDF8" stroke-width="1.5"/>
-  <rect x="628" y="164" width="146" height="20" rx="10" fill="#0C4A6E"/>
-  <text x="701" y="178" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#7DD3FC">ENGINE A · REASONING</text>
-  <text x="628" y="208" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Strata Qwen4 35B MoE</text>
-  <text x="628" y="229" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#CBD5E1">128K context · Speculative draft · 7.09 GB</text>
-  <rect x="628" y="242" width="264" height="10" rx="5" fill="#0B192C"/>
-  <rect x="628" y="242" width="234" height="10" rx="5" fill="url(#cyanBar)"/>
+  <!-- Column 3 Top: Engine A -->
+  <rect x="604" y="148" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="604" y="148" width="5" height="112" rx="2" fill="#2563EB"/>
+  <text x="624" y="174" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#2563EB">ENGINE A · LONG CONTEXT</text>
+  <text x="624" y="198" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Strata Qwen4 35B MoE</text>
+  <text x="624" y="218" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#475569">128K context · Speculative draft · 7.09 GB</text>
+  <rect x="624" y="232" width="260" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="624" y="232" width="230" height="8" rx="4" fill="#2563EB"/>
 
-  <!-- Right Bottom: Engine B (12B CUDA) -->
-  <rect x="610" y="292" width="302" height="124" rx="12" fill="#152B46" stroke="#34D399" stroke-width="1.5"/>
-  <rect x="628" y="308" width="154" height="20" rx="10" fill="#064E3B"/>
-  <text x="705" y="322" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#6EE7B7">ENGINE B · FACT LOCKED</text>
-  <text x="628" y="352" font-family="Inter, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">12B Imatrix CUDA Engine</text>
-  <text x="628" y="373" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#CBD5E1">43.2 tok/s · 98.4% clean · 7.05 GB VRAM</text>
-  <rect x="628" y="386" width="264" height="10" rx="5" fill="#0B192C"/>
-  <rect x="628" y="386" width="232" height="10" rx="5" fill="url(#emeraldBar)"/>
+  <!-- Column 3 Bottom: Engine B -->
+  <rect x="604" y="276" width="300" height="112" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="604" y="276" width="5" height="112" rx="2" fill="#0F766E"/>
+  <text x="624" y="302" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#0F766E">ENGINE B · FACT LOCKED QA</text>
+  <text x="624" y="326" font-family="Inter, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">12B Imatrix CUDA Engine</text>
+  <text x="624" y="346" font-family="Inter, Segoe UI, sans-serif" font-size="12" fill="#475569">43.2 tok/s · 98.4% clean · 7.05 GB VRAM</text>
+  <rect x="624" y="360" width="260" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="624" y="360" width="228" height="8" rx="4" fill="#0F766E"/>
 
-  <!-- Bottom Specs Bar -->
-  <text x="50" y="482" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#FBBF24">Verified Impact:</text>
-  <text x="164" y="482" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#E2E8F0">Runs PDF summaries, code review, and technical writing 100% locally with zero cloud token bills.</text>
-  <text x="50" y="505" font-family="IBM Plex Mono, monospace" font-size="11" fill="#7DD3FC">NVIDIA RTX 5060 8 GB · Ryzen 5 7500F · 32 GB DDR5 · Python · CUDA 13.5 · FastMCP · PowerShell</text>
+  <!-- Clean Footer Summary -->
+  <line x1="56" y1="422" x2="904" y2="422" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="56" y="454" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Result:</text>
+  <text x="110" y="454" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#334155">Handles heavy PDF reading, coding, and technical editing 100% offline on one 8 GB GPU with zero cloud bills.</text>
+  <text x="56" y="484" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#64748B">Hardware &amp; Stack: RTX 5060 8 GB · Ryzen 5 7500F · 32 GB DDR5 · Python · CUDA 13.5 · FastMCP · PowerShell</text>
 </svg>
