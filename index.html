@@ -608,6 +608,34 @@
   }
   .flip-dot:hover { border-color: var(--ink); color: var(--ink); }
   .flip-dot.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
+  #flip-dots { gap: 7px; margin-top: 14px; }
+  #flip-dots .flip-dot {
+    min-width: 0;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 999px;
+    border: none;
+    background: #cbd5e1;
+    color: transparent;
+    font-size: 0;
+    overflow: hidden;
+    transition: width 0.18s ease, background 0.18s ease;
+  }
+  #flip-dots .flip-dot:hover { background: #64748b; }
+  #flip-dots .flip-dot.active { width: 22px; background: #0f172a; }
+  .flip-link {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .flip-link:hover { border-color: var(--ink); color: var(--ink); }
 
   /* 4-Propeller Showcase Grid (Zero Repetition — Click Any to Zoom) */
   .prop-gallery {
@@ -1137,20 +1165,18 @@
 
       <div class="flipbook-wrap">
         <div class="flipbook-bar">
-          <span class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Published Paper &middot; Swipeable HD Pages &middot; <span id="flip-counter">Page 1 / 11</span></span>
+          <span class="mono" style="font-size:12px; color:var(--muted); letter-spacing:0.04em;">Published Paper &middot; <span id="flip-counter">1 / 11</span></span>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn" id="flip-prev-btn" style="padding:5px 12px; font-size:12.5px;">&larr; Prev</button>
-            <button type="button" class="btn" id="flip-next-btn" style="padding:5px 12px; font-size:12.5px;">Next &rarr;</button>
-            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="btn" style="padding:5px 12px; font-size:12.5px;">Open PDF</a>
-            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download="IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="btn solid" style="padding:5px 12px; font-size:12.5px;">Download PDF</a>
+            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="flip-link">Open PDF</a>
+            <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download="IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="flip-link">Download</a>
           </div>
         </div>
-        <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab;">
+        <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab; background:transparent; border:none; padding:12px 48px;">
           <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
           <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
           <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
         </div>
-        <div class="flip-dots mono" id="flip-dots"></div>
+        <div class="flip-dots" id="flip-dots"></div>
       </div>
     </div>
 
@@ -1574,7 +1600,7 @@
     if (n < 1) n = totalPages;
     if (n > totalPages) n = 1;
     currentPage = n;
-    flipCounter.textContent = `Page ${currentPage} / ${totalPages}`;
+    flipCounter.textContent = `${currentPage} / ${totalPages}`;
     flipDots.querySelectorAll(".flip-dot").forEach(d => {
       d.classList.toggle("active", Number(d.dataset.page) === currentPage);
     });
@@ -1589,8 +1615,6 @@
 
   document.getElementById("flip-prev").addEventListener("click", e => { e.stopPropagation(); setFlipPage(currentPage - 1); });
   document.getElementById("flip-next").addEventListener("click", e => { e.stopPropagation(); setFlipPage(currentPage + 1); });
-  document.getElementById("flip-prev-btn").addEventListener("click", () => setFlipPage(currentPage - 1));
-  document.getElementById("flip-next-btn").addEventListener("click", () => setFlipPage(currentPage + 1));
 
   // Mouse & Touch Swipe on Flipbook Stage
   let swipeStartX = 0, isSwiping = false;
