@@ -784,30 +784,39 @@
     color: var(--muted);
   }
 
-  /* Tabs */
+  /* Filter Buttons */
   .tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    border-bottom: 1px solid var(--line);
+    gap: 10px;
     margin-bottom: 24px;
   }
   .tab {
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 0 0 10px 0;
-    font-size: 13.5px;
-    color: var(--muted);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #334155;
     cursor: pointer;
     font-family: inherit;
-    margin-bottom: -1px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
   }
-  .tab:hover { color: var(--ink); }
+  .tab:hover {
+    background: #f1f5f9;
+    border-color: #0f2942;
+    color: #0f172a;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
+  }
   .tab.active {
-    color: var(--ink);
-    font-weight: 500;
-    border-bottom-color: var(--ink);
+    background: #0f2942;
+    border-color: #0f2942;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
   }
 
   /* Certificates Gallery */
