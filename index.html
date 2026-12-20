@@ -931,9 +931,7 @@
       <a href="#experience">Experience</a>
       <a href="#aircraft-design">Aircraft</a>
       <a href="#drone-design">Drone</a>
-      <a href="#ml-ai">ML &amp; AI</a>
-      <a href="#software-design">Software</a>
-      <a href="#modelling-3d">3D CAD</a>
+      <a href="#modelling-3d">3D Modelling</a>
       <a href="#certificates">Certificates</a>
       <a href="#software-used">Tools</a>
       <button type="button" class="dl-btn" data-doc-preview="resume" style="background:none; cursor:pointer; font-family:inherit; font-size:13px;">Resume</button>
@@ -941,14 +939,12 @@
     <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
   <nav class="mobile-nav" id="mobile-nav">
-    <a href="#experience">01 &middot; Experience</a>
-    <a href="#aircraft-design">02 &middot; Aircraft Design</a>
-    <a href="#drone-design">03 &middot; Propeller &amp; Drone Design</a>
-    <a href="#ml-ai">04 &middot; Machine Learning &amp; AI</a>
-    <a href="#software-design">05 &middot; Software Design</a>
-    <a href="#modelling-3d">06 &middot; 3D Modelling Designs</a>
-    <a href="#certificates">07 &middot; Certificates</a>
-    <a href="#software-used">08 &middot; Software Used</a>
+    <a href="#experience">Experience</a>
+    <a href="#aircraft-design">Aircraft Design</a>
+    <a href="#drone-design">Propeller &amp; Drone Design</a>
+    <a href="#modelling-3d">3D Modelling</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#software-used">Software &amp; Tools</a>
     <a href="#resume-preview" data-doc-preview="resume">Preview Resume PDF &rarr;</a>
   </nav>
 </header>
@@ -1150,29 +1146,7 @@
     <div class="work-grid" id="grid-drone"></div>
   </section>
 
-  <!-- 04 / MACHINE LEARNING & LOCAL AI -->
-  <section id="ml-ai">
-    <div class="sec-head">
-      <h2>Machine Learning &amp; Local AI</h2>
-    </div>
-    <p class="sec-intro">
-      Practical AI models and tools that run 100% offline on a regular 8 GB RTX 5060 GPU, built to stay accurate on numbers, keep private files off the cloud, and cut API costs to zero.
-    </p>
-    <div class="work-grid three-col" id="grid-ml"></div>
-  </section>
-
-  <!-- 05 / SOFTWARE DESIGN -->
-  <section id="software-design">
-    <div class="sec-head">
-      <h2>Software &amp; Web Apps</h2>
-    </div>
-    <p class="sec-intro">
-      Fast, free single-file web apps that work completely offline in any browser with zero ads, zero logins, and clean local progress tracking.
-    </p>
-    <div class="work-grid three-col" id="grid-software"></div>
-  </section>
-
-  <!-- 06 / 3D MODELLING DESIGNS -->
+  <!-- 3D MODELLING -->
   <section id="modelling-3d">
     <div class="sec-head">
       <h2>3D Modelling</h2>
@@ -1500,8 +1474,6 @@
   // Mount each separated project category (ZERO duplicate cards across sections)
   ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
-  ["llm_pipeline", "ml_imatrix", "ml_local_stack"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
-  ["harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
   ["turbofan"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
   // Mobile Menu Toggle
