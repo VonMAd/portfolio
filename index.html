@@ -1068,9 +1068,9 @@
       <h2>Aircraft Design</h2>
     </div>
     <p class="sec-intro">
-      Real fixed-wing builds and airflow studies covering RC plane sizing and flight testing, full-scale riveted aluminum wings, and supersonic shockwave simulation.
+      Real fixed-wing builds covering RC plane sizing and flight testing alongside full-scale riveted aluminum wing construction.
     </p>
-    <div class="work-grid three-col" id="grid-aircraft"></div>
+    <div class="work-grid" id="grid-aircraft"></div>
   </section>
 
   <!-- 03 / PROPELLER & DRONE DESIGN -->
@@ -1498,7 +1498,7 @@
   }
 
   // Mount each separated project category (ZERO duplicate cards across sections)
-  ["rc_plane", "aluminum_wing", "ansys_cfd"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
+  ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["dji_f450", "hexacopter"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
   ["aeroforge", "llm_pipeline", "ml_imatrix", "ml_local_stack"].forEach(k => document.getElementById("grid-ml").appendChild(createProjectCard(k)));
   ["harin", "haruka", "mental_math"].forEach(k => document.getElementById("grid-software").appendChild(createProjectCard(k)));
