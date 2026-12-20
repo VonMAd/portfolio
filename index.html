@@ -1038,46 +1038,30 @@
   <!-- 01 / INDUSTRY EXPERIENCE -->
   <section id="experience">
     <div class="sec-head">
-      <h2>Industry Experience &amp; Process QA</h2>
+      <h2>Industry Experience</h2>
       <span class="sec-num mono">01 / EXPERIENCE</span>
     </div>
 
-    <div class="two-col">
-      <div class="exp-block">
-        <div class="exp-company-head">
-          <img src="assets/logos/lufthansa.svg" alt="Lufthansa Technik Philippines" class="exp-logo">
-          <h3><a href="https://www.lufthansa-technik.com/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
-        </div>
-        <div class="exp-sub mono">OJT Trainee &middot; 420 Hours &middot; Feb 10 to Apr 30, 2026 &middot; Metro Manila</div>
-        <ul>
-          <li><strong>Line Maintenance for A330, A321, and B777-300ER:</strong> Assisted licensed mechanics with A330 wheel and tire changes, aircraft jacking, bolt torquing, B777 landing gear lubrication, IDG oil changes, and A321 routine checks, corrosion checks, and part removals including filters, valves, and thrust reversers.</li>
-          <li><strong>Quality &amp; Safety:</strong> Performed ramp and facility inspections using the Qscan App, helped prepare risk assessments, and updated <strong>2,000+ Safety Data Sheets</strong> so the facility stayed audit-ready.</li>
-          <li><strong>Calibration &amp; Parts Logistics:</strong> Helped calibrate precision torque wrenches and logged incoming aircraft parts in Central Receiving using Traxx and SharePoint.</li>
-        </ul>
-
-        <div class="exp-company-head spaced">
-          <img src="assets/logos/cadd_skills_academy.png" alt="CADD Skills Academy" class="exp-logo" style="height:30px;">
-          <h3><a href="https://caddskillsacademy.com/" target="_blank" rel="noopener" class="exp-company-link">DesignX / CADD Skills Academy <span class="exp-ext">&nearr;</span></a></h3>
-        </div>
-        <div class="exp-sub mono">Design Aerospace Engineer Internship &middot; Nov 2026 to Present</div>
-        <ul>
-          <li>Hands-on aerospace design engineering internship covering CFD airflow simulation, meshing, solver setup, and 3D aerospace part design.</li>
-        </ul>
+    <div class="exp-block">
+      <div class="exp-company-head">
+        <img src="assets/logos/lufthansa.svg" alt="Lufthansa Technik Philippines" class="exp-logo">
+        <h3><a href="https://www.lufthansa-technik.com/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
       </div>
+      <div class="exp-sub mono">OJT Trainee &middot; 420 Hours &middot; Feb 10 to Apr 30, 2026 &middot; Metro Manila</div>
+      <ul>
+        <li><strong>Line Maintenance for A330, A321, and B777-300ER:</strong> Assisted licensed mechanics with A330 wheel and tire changes, aircraft jacking, bolt torquing, B777 landing gear lubrication, IDG oil changes, and A321 routine checks, corrosion checks, and part removals including filters, valves, and thrust reversers.</li>
+        <li><strong>Quality &amp; Safety:</strong> Performed ramp and facility inspections using the Qscan App, helped prepare risk assessments, and updated <strong>2,000+ Safety Data Sheets</strong> so the facility stayed audit-ready.</li>
+        <li><strong>Calibration &amp; Parts Logistics:</strong> Helped calibrate precision torque wrenches and logged incoming aircraft parts in Central Receiving using Traxx and SharePoint.</li>
+      </ul>
 
-      <div>
-        <div class="work-card" data-project="dmaic">
-          <div class="work-img-wrap" style="height:310px; background:#ffffff;">
-            <img src="assets/dmaic_linkedin.webp" alt="DMAIC Storyboard by Von Harl Rian B. Madjos" class="contain" style="background:#ffffff;" loading="lazy" decoding="async">
-          </div>
-          <div class="work-body">
-            <div class="work-meta mono"><span>Lean Six Sigma Green Belt</span><span>May 2026</span></div>
-            <h3>DMAIC Onboarding Cycle-Time Case Study</h3>
-            <div class="prob-line"><strong>Problem:</strong> New-hire onboarding took an average of 28 days instead of the 20-day goal, wasting about 200 workdays every month.</div>
-            <p class="sol-line"><strong>Solution:</strong> Reviewed 500 delay records using Pareto and root-cause charts, found that late IT setup caused 20.2% of delays, and built a step-by-step fix plan to cut hiring wait time down to 20 days.</p>
-          </div>
-        </div>
+      <div class="exp-company-head spaced">
+        <img src="assets/logos/cadd_skills_academy.png" alt="CADD Skills Academy" class="exp-logo" style="height:30px;">
+        <h3><a href="https://caddskillsacademy.com/" target="_blank" rel="noopener" class="exp-company-link">DesignX / CADD Skills Academy <span class="exp-ext">&nearr;</span></a></h3>
       </div>
+      <div class="exp-sub mono">Design Aerospace Engineer Internship &middot; Nov 2026 to Present</div>
+      <ul>
+        <li>Hands-on aerospace design engineering internship covering CFD airflow simulation, meshing, solver setup, and 3D aerospace part design.</li>
+      </ul>
     </div>
   </section>
 
@@ -1545,9 +1529,6 @@
       menuBtn.textContent = "Menu";
     });
   });
-
-  // DMAIC card click handler in Experience
-  document.querySelector('[data-project="dmaic"]').addEventListener("click", () => openProjectModal(projectMap.dmaic));
 
   // Modal close handlers
   document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
