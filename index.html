@@ -514,6 +514,7 @@
   }
   .work-card:hover { border-color: var(--ink); }
   .work-img-wrap {
+    position: relative;
     border-bottom: 1px solid var(--line);
     background: var(--paper);
     overflow: hidden;
@@ -522,6 +523,46 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  .prop-spin-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s ease, transform 0.25s ease;
+  }
+  .work-card:hover .prop-spin-layer {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  .prop-disc-wrap {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .prop-disc-tilt {
+    width: 100%;
+    height: 100%;
+  }
+  .prop-disc {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transform-origin: 50% 50%;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+  .prop-disc.cw { animation-name: propSpinCW; animation-duration: 0.2s; }
+  .prop-disc.ccw { animation-name: propSpinCCW; animation-duration: 0.22s; }
+  .work-card:hover .prop-disc { animation-play-state: running; }
+  @keyframes propSpinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes propSpinCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
   }
   .work-grid.three-col .work-img-wrap { aspect-ratio: 16 / 9; }
   .work-card img {
@@ -1488,7 +1529,10 @@
       title: "Aerobatic RC Plane",
       img: "assets/hd_rc_plane.webp?v=5",
       desc: "Designed and flight-tested a fixed-wing aerobatic RC aircraft.",
-      skills: "Airframe Sizing · Control Surfaces · Flight Testing"
+      skills: "Airframe Sizing · Control Surfaces · Flight Testing",
+      spinners: [
+        { x: 73.6, y: 64.0, size: 25, tilt: "rotate(-48deg) scaleY(0.46)", dir: "cw", color: "wood" }
+      ]
     },
     aluminum_wing: {
       role: "Aircraft Structures · PATTS College of Aeronautics", date: "Sep to Dec 2023",
@@ -1509,7 +1553,15 @@
       title: "3D-Printed Hexacopter Main Frame",
       img: "assets/hd_hexacopter.webp?v=2",
       desc: "Assisted in CAD modeling and FDM fabrication of a six-motor multirotor airframe in SOLIDWORKS.",
-      skills: "SOLIDWORKS · FDM Additive Manufacturing · Multirotor Airframe"
+      skills: "SOLIDWORKS · FDM Additive Manufacturing · Multirotor Airframe",
+      spinners: [
+        { x: 40.5, y: 45.8, size: 24, tilt: "scaleY(0.28)", dir: "cw", color: "dark" },
+        { x: 68.6, y: 41.2, size: 24, tilt: "scaleY(0.28)", dir: "ccw", color: "dark" },
+        { x: 25.4, y: 27.6, size: 21, tilt: "scaleY(0.27)", dir: "ccw", color: "dark" },
+        { x: 73.2, y: 22.0, size: 20, tilt: "scaleY(0.26)", dir: "cw", color: "dark" },
+        { x: 37.2, y: 14.2, size: 17, tilt: "scaleY(0.26)", dir: "cw", color: "dark" },
+        { x: 57.5, y: 12.6, size: 17, tilt: "scaleY(0.26)", dir: "ccw", color: "dark" }
+      ]
     },
     turbofan: {
       role: "PowerPlant · PATTS College of Aeronautics", date: "Nov to Dec 2024",
@@ -1520,6 +1572,32 @@
     }
   };
 
+  function buildSpinnerOverlay(spinners) {
+    if (!spinners || !spinners.length) return "";
+    const items = spinners.map(s => {
+      const isWood = s.color === "wood";
+      const discFill = isWood ? "rgba(196, 152, 92, 0.24)" : "rgba(28, 32, 38, 0.24)";
+      const ringStroke = isWood ? "rgba(232, 194, 136, 0.55)" : "rgba(226, 232, 240, 0.36)";
+      const bladeFill = isWood ? "rgba(218, 174, 110, 0.62)" : "rgba(15, 23, 42, 0.58)";
+      const streakFill = isWood ? "rgba(245, 214, 165, 0.35)" : "rgba(203, 213, 225, 0.28)";
+      const hubFill = isWood ? "#2b241c" : "#1f2937";
+      return `
+        <div class="prop-disc-wrap" style="left:${s.x}%; top:${s.y}%; width:${s.size}%; aspect-ratio:1/1;">
+          <div class="prop-disc-tilt" style="transform:${s.tilt};">
+            <svg class="prop-disc ${s.dir}" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="${discFill}" stroke="${ringStroke}" stroke-width="1.5"/>
+              <path d="M50 48 C58 26, 62 12, 50 4 C38 12, 42 26, 50 48 Z" fill="${bladeFill}"/>
+              <path d="M50 52 C58 74, 62 88, 50 96 C38 88, 42 74, 50 52 Z" fill="${bladeFill}"/>
+              <path d="M50 50 L18 18 A45 45 0 0 1 36 7 Z" fill="${streakFill}"/>
+              <path d="M50 50 L82 82 A45 45 0 0 1 64 93 Z" fill="${streakFill}"/>
+              <circle cx="50" cy="50" r="6" fill="${hubFill}" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>`;
+    }).join("");
+    return `<div class="prop-spin-layer" aria-hidden="true">${items}</div>`;
+  }
+
   function createProjectCard(key) {
     const p = projectMap[key];
     const el = document.createElement("article");
@@ -1527,6 +1605,7 @@
     el.innerHTML = `
       <div class="work-img-wrap">
         <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" loading="lazy" decoding="async">
+        ${buildSpinnerOverlay(p.spinners)}
       </div>
       <div class="work-body">
         <div class="work-meta mono"><span>${p.role}</span><span>${p.date}</span></div>
