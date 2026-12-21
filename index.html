@@ -1584,11 +1584,11 @@
     if (!spinners || !spinners.length) return "";
     const items = spinners.map(s => {
       const isWood = s.color === "wood";
-      const discFill = isWood ? "rgba(196, 152, 92, 0.24)" : "rgba(28, 32, 38, 0.24)";
-      const ringStroke = isWood ? "rgba(232, 194, 136, 0.16)" : "rgba(226, 232, 240, 0.14)";
-      const bladeFill = isWood ? "rgba(218, 174, 110, 0.62)" : "rgba(15, 23, 42, 0.58)";
-      const streakFill = isWood ? "rgba(245, 214, 165, 0.35)" : "rgba(203, 213, 225, 0.28)";
-      const hubFill = isWood ? "#2b241c" : "#1f2937";
+      const discFill = isWood ? "rgba(58, 38, 18, 0.34)" : "rgba(12, 16, 23, 0.36)";
+      const ringStroke = isWood ? "rgba(92, 62, 28, 0.28)" : "rgba(15, 23, 42, 0.26)";
+      const bladeFill = isWood ? "rgba(112, 74, 30, 0.72)" : "rgba(8, 12, 18, 0.74)";
+      const streakFill = isWood ? "rgba(74, 48, 20, 0.42)" : "rgba(15, 23, 42, 0.42)";
+      const hubFill = isWood ? "#1c1610" : "#0f172a";
       return `
         <div class="prop-disc-wrap" style="left:${s.x}%; top:${s.y}%; width:${s.size}%; aspect-ratio:1/1;">
           <div class="prop-disc-tilt" style="transform:${s.tilt};">
@@ -1598,7 +1598,7 @@
               <path d="M50 52 C58 74, 62 88, 50 96 C38 88, 42 74, 50 52 Z" fill="${bladeFill}"/>
               <path d="M50 50 L18 18 A45 45 0 0 1 36 7 Z" fill="${streakFill}"/>
               <path d="M50 50 L82 82 A45 45 0 0 1 64 93 Z" fill="${streakFill}"/>
-              <circle cx="50" cy="50" r="6" fill="${hubFill}" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+              <circle cx="50" cy="50" r="6" fill="${hubFill}" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
             </svg>
           </div>
         </div>`;
