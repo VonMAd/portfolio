@@ -1234,7 +1234,7 @@
           </div>
           <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab; background:transparent; border:none; padding:12px 48px;">
             <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-            <img id="flip-img" src="assets/thesis_pages/page_1.webp?v=2" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
+            <img id="flip-img" src="assets/thesis_pages/page_1.webp?v=3" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
             <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
           <div class="flip-dots" id="flip-dots"></div>
@@ -1618,7 +1618,7 @@
   function preloadPage(n) {
     const p = n < 1 ? totalPages : (n > totalPages ? 1 : n);
     const img = new Image();
-    img.src = `assets/thesis_pages/page_${p}.webp?v=2`;
+    img.src = `assets/thesis_pages/page_${p}.webp?v=3`;
   }
 
   function setFlipPage(n) {
@@ -1631,7 +1631,7 @@
     });
     flipImg.style.opacity = "0.55";
     flipImg.onload = () => { flipImg.style.opacity = "1"; };
-    flipImg.src = `assets/thesis_pages/page_${currentPage}.webp?v=2`;
+    flipImg.src = `assets/thesis_pages/page_${currentPage}.webp?v=3`;
     flipImg.alt = `Published Thesis Page ${currentPage}`;
     preloadPage(currentPage + 1);
     preloadPage(currentPage - 1);
