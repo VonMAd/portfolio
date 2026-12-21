@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/hero_aircraft_banner.webp">
-<link rel="preload" as="image" href="assets/profile_photo.webp">
+<link rel="preload" as="image" href="assets/profile_photo.webp?v=2">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script>
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -1144,7 +1144,7 @@
     <!-- INTRO -->
     <section class="intro">
       <div class="hero-id-row">
-        <img src="assets/profile_photo.webp" alt="Engr. Von Harl Rian B. Madjos" class="hero-avatar" fetchpriority="high" decoding="async">
+        <img src="assets/profile_photo.webp?v=2" alt="Engr. Von Harl Rian B. Madjos" class="hero-avatar" fetchpriority="high" decoding="async">
         <div>
           <h1>Von Harl Rian B. Madjos</h1>
           <div class="intro-role">General Trias, Cavite, Philippines</div>
@@ -1234,7 +1234,7 @@
           </div>
           <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab; background:transparent; border:none; padding:12px 48px;">
             <button type="button" class="flip-nav prev" id="flip-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
-            <img id="flip-img" src="assets/thesis_pages/page_1.webp" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
+            <img id="flip-img" src="assets/thesis_pages/page_1.webp?v=2" alt="Published Thesis Page 1" draggable="false" loading="lazy" decoding="async" style="transition:opacity 0.15s ease;">
             <button type="button" class="flip-nav next" id="flip-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
           <div class="flip-dots" id="flip-dots"></div>
@@ -1481,35 +1481,35 @@
     rc_plane: {
       role: "Aircraft Design 2 · PATTS College of Aeronautics", date: "Sep to Dec 2025",
       title: "Aerobatic RC Plane",
-      img: "assets/hd_rc_plane.webp?v=4",
+      img: "assets/hd_rc_plane.webp?v=5",
       desc: "Designed and flight-tested a fixed-wing aerobatic RC aircraft.",
       skills: "Airframe Sizing · Control Surfaces · Flight Testing"
     },
     aluminum_wing: {
       role: "Aircraft Structures · PATTS College of Aeronautics", date: "Sep to Dec 2023",
       title: "Aircraft Wing Structure",
-      img: "assets/hd_aluminum_wing.webp",
+      img: "assets/hd_aluminum_wing.webp?v=2",
       desc: "Engineered and fabricated a functional riveted aluminum wing assembly using SOLIDWORKS and Autodesk Fusion 360.",
       skills: "Sheet Metal · SOLIDWORKS · Autodesk Fusion 360"
     },
     dji_f450: {
       role: "Drone Making Project · PATTS College of Aeronautics", date: "Sep to Dec 2025",
       title: "DJI F450 Exploded Parts Display Board",
-      img: "assets/hd_dji_f450.webp",
+      img: "assets/hd_dji_f450.webp?v=2",
       desc: "Assembled an exploded layout displaying the frame, motors, ESCs, flight controller, GPS, camera, and wiring.",
       skills: "UAV Hardware · Subsystem Integration · Wiring Layout"
     },
     hexacopter: {
       role: "Drone Making Project · PATTS College of Aeronautics", date: "Sep to Dec 2025",
       title: "3D-Printed Hexacopter Main Frame",
-      img: "assets/hd_hexacopter.webp",
+      img: "assets/hd_hexacopter.webp?v=2",
       desc: "Assisted in CAD modeling and FDM fabrication of a six-motor multirotor airframe in SOLIDWORKS.",
       skills: "SOLIDWORKS · FDM Additive Manufacturing · Multirotor Airframe"
     },
     turbofan: {
       role: "PowerPlant · PATTS College of Aeronautics", date: "Nov to Dec 2024",
       title: "Mini Turbofan Engine",
-      img: "assets/hd_turbofan.webp?v=2",
+      img: "assets/hd_turbofan.webp?v=3",
       desc: "Built a motorized cutaway demonstration unit in SOLIDWORKS and Autodesk Fusion 360 with electrical drive wiring.",
       skills: "Turbomachinery Layout · SOLIDWORKS · Autodesk Fusion 360 · Electrical Wiring"
     }
@@ -1613,7 +1613,7 @@
   function preloadPage(n) {
     const p = n < 1 ? totalPages : (n > totalPages ? 1 : n);
     const img = new Image();
-    img.src = `assets/thesis_pages/page_${p}.webp`;
+    img.src = `assets/thesis_pages/page_${p}.webp?v=2`;
   }
 
   function setFlipPage(n) {
@@ -1626,7 +1626,7 @@
     });
     flipImg.style.opacity = "0.55";
     flipImg.onload = () => { flipImg.style.opacity = "1"; };
-    flipImg.src = `assets/thesis_pages/page_${currentPage}.webp`;
+    flipImg.src = `assets/thesis_pages/page_${currentPage}.webp?v=2`;
     flipImg.alt = `Published Thesis Page ${currentPage}`;
     preloadPage(currentPage + 1);
     preloadPage(currentPage - 1);
