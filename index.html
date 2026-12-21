@@ -1431,7 +1431,7 @@
     <div class="work-grid" id="grid-drone"></div>
 
     <h3 class="proj-subhead" id="aircraft-design">Aircraft Design</h3>
-    <div class="work-grid" id="grid-aircraft"></div>
+    <div class="work-grid single-feature" id="grid-aircraft"></div>
   </section>
 
   <!-- LICENSE -->
@@ -1622,14 +1622,6 @@
       desc: "Designed and flight-tested a fixed-wing aerobatic RC aircraft.",
       skills: "Airframe Sizing · Control Surfaces · Flight Testing"
     },
-    aluminum_wing: {
-      role: "Aircraft Structures · PATTS College of Aeronautics", date: "Sep to Dec 2023",
-      title: "Aircraft Wing Structure",
-      img: "assets/hd_aluminum_wing.webp?v=2",
-      desc: "Engineered and fabricated a functional riveted aluminum wing assembly using SOLIDWORKS and Autodesk Fusion 360.",
-      skills: "Sheet Metal · SOLIDWORKS · Autodesk Fusion 360",
-      wingAnim: true
-    },
     dji_f450: {
       role: "Drone Design · PATTS College of Aeronautics", date: "Sep to Dec 2025",
       title: "DJI F450 Exploded Parts Display Board",
@@ -1760,7 +1752,7 @@
   }
 
   // Mount each separated project category (ZERO duplicate cards across sections)
-  ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
+  ["rc_plane"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["hexacopter", "dji_f450"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
 
   // Modal close handlers
