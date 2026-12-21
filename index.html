@@ -1563,12 +1563,12 @@
       desc: "Assisted in CAD modeling and FDM fabrication of a six-motor multirotor airframe in SOLIDWORKS.",
       skills: "SOLIDWORKS · FDM Additive Manufacturing · Multirotor Airframe",
       spinners: [
-        { x: 40.5, y: 45.8, size: 24, tilt: "scaleY(0.28)", dir: "cw", color: "dark" },
-        { x: 68.6, y: 41.2, size: 24, tilt: "scaleY(0.28)", dir: "ccw", color: "dark" },
-        { x: 25.4, y: 27.6, size: 21, tilt: "scaleY(0.27)", dir: "ccw", color: "dark" },
-        { x: 73.2, y: 22.0, size: 20, tilt: "scaleY(0.26)", dir: "cw", color: "dark" },
-        { x: 37.2, y: 14.2, size: 17, tilt: "scaleY(0.26)", dir: "cw", color: "dark" },
-        { x: 57.5, y: 12.6, size: 17, tilt: "scaleY(0.26)", dir: "ccw", color: "dark" }
+        { x: 40.8, y: 46.2, size: 28.0, tilt: "rotate(4deg) scaleY(0.27)", dir: "cw", color: "dark" },
+        { x: 68.6, y: 41.4, size: 26.8, tilt: "rotate(-3deg) scaleY(0.27)", dir: "ccw", color: "dark" },
+        { x: 25.4, y: 28.0, size: 22.5, tilt: "rotate(-10deg) scaleY(0.28)", dir: "ccw", color: "dark" },
+        { x: 73.1, y: 22.2, size: 18.0, tilt: "rotate(-6deg) scaleY(0.26)", dir: "cw", color: "dark" },
+        { x: 37.1, y: 14.5, size: 12.5, tilt: "rotate(-12deg) scaleY(0.27)", dir: "cw", color: "dark" },
+        { x: 57.5, y: 12.6, size: 14.0, tilt: "rotate(8deg) scaleY(0.26)", dir: "ccw", color: "dark" }
       ]
     },
     turbofan: {
@@ -1585,7 +1585,7 @@
     const items = spinners.map(s => {
       const isWood = s.color === "wood";
       const discFill = isWood ? "rgba(196, 152, 92, 0.24)" : "rgba(28, 32, 38, 0.24)";
-      const ringStroke = isWood ? "rgba(232, 194, 136, 0.55)" : "rgba(226, 232, 240, 0.36)";
+      const ringStroke = isWood ? "rgba(232, 194, 136, 0.16)" : "rgba(226, 232, 240, 0.14)";
       const bladeFill = isWood ? "rgba(218, 174, 110, 0.62)" : "rgba(15, 23, 42, 0.58)";
       const streakFill = isWood ? "rgba(245, 214, 165, 0.35)" : "rgba(203, 213, 225, 0.28)";
       const hubFill = isWood ? "#2b241c" : "#1f2937";
