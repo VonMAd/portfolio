@@ -1432,9 +1432,6 @@
 
     <h3 class="proj-subhead" id="aircraft-design">Aircraft Design</h3>
     <div class="work-grid" id="grid-aircraft"></div>
-
-    <h3 class="proj-subhead" id="modelling-3d">Aircraft Powerplant</h3>
-    <div class="work-grid single-feature" id="grid-3d"></div>
   </section>
 
   <!-- LICENSE -->
@@ -1654,13 +1651,6 @@
         { x: 37.0, y: 15.1, size: 23.6, tilt: "scaleY(0.37)", dir: "cw", color: "dark" },
         { x: 57.5, y: 13.0, size: 20.0, tilt: "scaleY(0.33)", dir: "ccw", color: "dark" }
       ]
-    },
-    turbofan: {
-      role: "PowerPlant · PATTS College of Aeronautics", date: "Nov to Dec 2024",
-      title: "Mini Turbofan Engine",
-      img: "assets/hd_turbofan.webp?v=7",
-      desc: "Designed and built a compact simplified turbofan model in Fusion 360 using 3D printing and accessible materials.",
-      skills: "PowerPlant · Autodesk Fusion 360 · 3D Printing · Electrical Wiring"
     }
   };
 
@@ -1772,7 +1762,6 @@
   // Mount each separated project category (ZERO duplicate cards across sections)
   ["rc_plane", "aluminum_wing"].forEach(k => document.getElementById("grid-aircraft").appendChild(createProjectCard(k)));
   ["hexacopter", "dji_f450"].forEach(k => document.getElementById("grid-drone").appendChild(createProjectCard(k)));
-  ["turbofan"].forEach(k => document.getElementById("grid-3d").appendChild(createProjectCard(k)));
 
   // Modal close handlers
   document.getElementById("modal-close").addEventListener("click", () => document.getElementById("modal-bg").classList.remove("open"));
