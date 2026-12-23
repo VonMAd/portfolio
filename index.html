@@ -1971,17 +1971,17 @@
     },
     cv: {
       title: "Curriculum Vitae | Von Harl Rian B. Madjos",
-      meta: "5-Page Comprehensive Harvard CV",
+      meta: "3-Page Comprehensive Harvard CV",
       dir: "assets/doc_previews/cv",
-      pages: 5,
+      pages: 3,
       pdf: "downloads/Von_Harl_Rian_Madjos_CV_Harvard.pdf",
       filename: "Von_Harl_Rian_Madjos_CV_Harvard.pdf"
     },
     portfolio: {
-      title: "Visual Engineering & Software Portfolio 2026",
-      meta: "9-Page Illustrated Engineering Portfolio PDF",
+      title: "Aeronautical Engineering Portfolio 2026",
+      meta: "6-Page Illustrated Engineering Portfolio PDF",
       dir: "assets/doc_previews/portfolio",
-      pages: 9,
+      pages: 6,
       pdf: "downloads/Von_Harl_Rian_Madjos_Portfolio_2026.pdf",
       filename: "Von_Harl_Rian_Madjos_Portfolio_2026.pdf"
     }
@@ -2006,12 +2006,12 @@
     });
     dmImg.style.opacity = "0.55";
     dmImg.onload = () => { dmImg.style.opacity = "1"; };
-    dmImg.src = `${activeDoc.dir}/page_${dmPage}.webp`;
+    dmImg.src = `${activeDoc.dir}/page_${dmPage}.webp?v=2`;
     dmImg.alt = `${activeDoc.title} — Page ${dmPage}`;
     if (activeDoc.pages > 1) {
       const nextP = dmPage >= activeDoc.pages ? 1 : dmPage + 1;
       const pre = new Image();
-      pre.src = `${activeDoc.dir}/page_${nextP}.webp`;
+      pre.src = `${activeDoc.dir}/page_${nextP}.webp?v=2`;
     }
   }
 
