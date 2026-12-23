@@ -1,0 +1,16 @@
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+
+# Backups & OS junk
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini

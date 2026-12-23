@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
 <title>Von Harl Rian B. Madjos | Aeronautical Engineering Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1244,7 +1247,7 @@
     <div class="exp-block">
       <div class="exp-company-head">
         <img src="assets/logos/lufthansa.svg" alt="Lufthansa Technik Philippines" class="exp-logo">
-        <h3><a href="https://www.lufthansa-technik.com/en/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
+        <h3><a href="https://www.lufthansa-technik.com/en/lufthansa-technik-philippines" target="_blank" rel="noopener noreferrer" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
       </div>
       <div class="exp-sub mono">On-the-Job Trainee &middot; 420 Hours &middot; Feb 10 to Apr 30, 2026 &middot; Metro Manila</div>
       <div class="exp-items">
@@ -1268,7 +1271,7 @@
 
       <div class="exp-company-head spaced">
         <img src="assets/logos/cadd_skills_academy.png" alt="CADD Skills Academy" class="exp-logo" style="height:30px;">
-        <h3><a href="https://caddskillsacademy.com/" target="_blank" rel="noopener" class="exp-company-link">DesignX / CADD Skills Academy <span class="exp-ext">&nearr;</span></a></h3>
+        <h3><a href="https://caddskillsacademy.com/" target="_blank" rel="noopener noreferrer" class="exp-company-link">DesignX / CADD Skills Academy <span class="exp-ext">&nearr;</span></a></h3>
       </div>
       <div class="exp-sub mono">Online Internship Programmes &middot; India</div>
       <div class="exp-items">
@@ -1301,8 +1304,8 @@
           <div class="flipbook-bar">
             <span class="mono" style="font-size:12px; color:var(--muted); letter-spacing:0.02em;">Published Paper &middot; <span id="flip-counter">1 / 11</span></span>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="flip-link">Open PDF</a>
-              <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download="IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener" class="flip-link">Download</a>
+              <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener noreferrer" class="flip-link">Open PDF</a>
+              <a href="downloads/IJMRAP_Asymmetrical_Propeller_2026.pdf" download="IJMRAP_Asymmetrical_Propeller_2026.pdf" target="_blank" rel="noopener noreferrer" class="flip-link">Download</a>
             </div>
           </div>
           <div class="flipbook-stage" id="flipbook-stage" style="cursor:grab; background:transparent; border:none; padding:12px 48px;">
@@ -1327,7 +1330,7 @@
             <span>Formally cited in <strong>NASA/TM-20260008368</strong>, <em>UAV Aeroacoustics Control, A Source-Receiver Analysis of Noise Reduction Technologies</em>, Sept 2026</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; flex-shrink:0;">
-            <a href="https://ntrs.nasa.gov/citations/20260008368" target="_blank" rel="noopener" class="flip-link" style="font-weight:600; color:#0f2942; border-color:#94a3b8;">Verify on NASA NTRS &nearr;</a>
+            <a href="https://ntrs.nasa.gov/citations/20260008368" target="_blank" rel="noopener noreferrer" class="flip-link" style="font-weight:600; color:#0f2942; border-color:#94a3b8;">Verify on NASA NTRS &nearr;</a>
           </div>
         </div>
 
@@ -1495,9 +1498,9 @@
     <button type="button" data-doc-preview="resume">Resume</button>
     <button type="button" data-doc-preview="cv">CV</button>
     <button type="button" data-doc-preview="portfolio">Portfolio</button>
-    <a href="mailto:vonharlrian.madjos@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/VonMAd" target="_blank" rel="noopener">GitHub</a>
+    <button type="button" id="contact-email-btn">Email</button>
+    <a href="https://www.linkedin.com/in/von-harl-rian-b-madjos-3631a5354" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/VonMAd" target="_blank" rel="noopener noreferrer">GitHub</a>
   </nav>
 </main>
 
@@ -1525,8 +1528,8 @@
     <div class="flipbook-bar" style="margin-bottom:10px;">
       <span class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.02em;" id="dm-counter">Page 1 / 1</span>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <a href="#" id="dm-open-pdf" target="_blank" rel="noopener" class="flip-link">Open PDF</a>
-        <a href="#" id="dm-dl-pdf" download target="_blank" rel="noopener" class="flip-link">Download</a>
+        <a href="#" id="dm-open-pdf" target="_blank" rel="noopener noreferrer" class="flip-link">Open PDF</a>
+        <a href="#" id="dm-dl-pdf" download target="_blank" rel="noopener noreferrer" class="flip-link">Download</a>
       </div>
     </div>
     <div class="flipbook-stage" id="dm-stage" style="cursor:grab; padding:14px 46px;">
@@ -1637,7 +1640,7 @@
     document.getElementById("m-img").alt = p.title;
     document.getElementById("m-desc").textContent = p.desc;
     document.getElementById("m-skills").textContent = p.skills;
-    document.getElementById("m-link").innerHTML = p.url ? `<a href="${p.url}" target="_blank" class="btn solid">Open Live App &rarr;</a>` : "";
+    document.getElementById("m-link").innerHTML = p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn solid">Open Live App &rarr;</a>` : "";
     document.getElementById("modal-bg").classList.add("open");
   }
 
@@ -2083,6 +2086,14 @@
   });
 
   renderCerts();
+
+  const emailBtn = document.getElementById("contact-email-btn");
+  if (emailBtn) {
+    emailBtn.addEventListener("click", () => {
+      const addr = ["vonharlrian", "madjos"].join(".") + "@" + ["gmail", "com"].join(".");
+      window.location.href = "mailto:" + addr;
+    });
+  }
 
   // Smooth section navigation without adding sticky #hash to URL
   document.querySelectorAll('.nav a[href^="#"]').forEach(link => {
