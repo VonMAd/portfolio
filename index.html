@@ -569,92 +569,6 @@
     from { transform: rotate(360deg); }
     to { transform: rotate(0deg); }
   }
-  .wing-anim-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.24s ease, transform 0.25s ease;
-  }
-  .work-card:hover .wing-anim-layer {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-  .wing-yoke-turn {
-    transform-box: fill-box;
-    transform-origin: 50% 54%;
-    animation: yokeRoll 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .wing-aileron-l {
-    transform-box: fill-box;
-    transform-origin: 50% 0%;
-    animation: aileronLeft 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .wing-aileron-r {
-    transform-box: fill-box;
-    transform-origin: 50% 0%;
-    animation: aileronRight 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .wing-arrow-l {
-    animation: arrowLeft 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .wing-arrow-r {
-    animation: arrowRight 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .wing-cable-dash {
-    stroke-dasharray: 8 7;
-    animation: cableFlow 3.4s ease-in-out infinite;
-    animation-play-state: paused;
-  }
-  .work-card:hover .wing-yoke-turn,
-  .work-card:hover .wing-aileron-l,
-  .work-card:hover .wing-aileron-r,
-  .work-card:hover .wing-arrow-l,
-  .work-card:hover .wing-arrow-r,
-  .work-card:hover .wing-cable-dash {
-    animation-play-state: running;
-  }
-  @keyframes yokeRoll {
-    0%, 100% { transform: rotate(0deg); }
-    25% { transform: rotate(-28deg); }
-    50% { transform: rotate(0deg); }
-    75% { transform: rotate(28deg); }
-  }
-  @keyframes aileronLeft {
-    0%, 100% { transform: skewX(0deg) translateY(0px) scaleY(1); }
-    25% { transform: skewX(-16deg) translateY(-14px) scaleY(1.25); }
-    50% { transform: skewX(0deg) translateY(0px) scaleY(1); }
-    75% { transform: skewX(14deg) translateY(14px) scaleY(1.25); }
-  }
-  @keyframes aileronRight {
-    0%, 100% { transform: skewX(0deg) translateY(0px) scaleY(1); }
-    25% { transform: skewX(14deg) translateY(18px) scaleY(1.25); }
-    50% { transform: skewX(0deg) translateY(0px) scaleY(1); }
-    75% { transform: skewX(-16deg) translateY(-18px) scaleY(1.25); }
-  }
-  @keyframes arrowLeft {
-    0%, 100% { transform: translateY(0px); opacity: 0.3; }
-    25% { transform: translateY(-16px); opacity: 1; }
-    50% { transform: translateY(0px); opacity: 0.3; }
-    75% { transform: translateY(16px); opacity: 1; }
-  }
-  @keyframes arrowRight {
-    0%, 100% { transform: translateY(0px); opacity: 0.3; }
-    25% { transform: translateY(18px); opacity: 1; }
-    50% { transform: translateY(0px); opacity: 0.3; }
-    75% { transform: translateY(-18px); opacity: 1; }
-  }
-  @keyframes cableFlow {
-    0%, 100% { stroke-dashoffset: 0; }
-    25% { stroke-dashoffset: -28; }
-    50% { stroke-dashoffset: 0; }
-    75% { stroke-dashoffset: 28; }
-  }
   .work-grid.three-col .work-img-wrap { aspect-ratio: 16 / 9; }
   .work-card img {
     width: 100%;
@@ -811,7 +725,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 5;
+    z-index: 20;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.18s ease, color 0.18s ease;
@@ -821,9 +735,22 @@
     opacity: 1;
     pointer-events: auto;
   }
+  #dm-stage .flip-nav {
+    opacity: 0.72;
+    pointer-events: auto;
+  }
+  #dm-stage .flip-nav:hover {
+    opacity: 1;
+  }
   @media (hover: none) {
     .flipbook-stage { padding: 12px 36px; }
     .flip-nav { opacity: 0.75; pointer-events: auto; width: 28px; height: 44px; }
+  }
+  @media (max-width: 700px) {
+    .flipbook-stage { padding: 10px 38px !important; }
+    .flip-nav { opacity: 0.85; pointer-events: auto; width: 30px; height: 44px; }
+    .flip-dots { gap: 5px; }
+    .flip-dot { min-width: 24px; height: 24px; font-size: 11px; padding: 0 4px; }
   }
   .flip-nav svg { width: 22px; height: 22px; transition: transform 0.18s ease; }
   .flip-nav:hover { color: #0f172a; }
@@ -1115,6 +1042,10 @@
     padding: 28px;
     position: relative;
   }
+  .modal > .mono,
+  .modal > h3 {
+    padding-right: 44px;
+  }
   .modal-close {
     position: absolute;
     top: 18px;
@@ -1154,6 +1085,9 @@
     font-size: 13.5px;
     color: var(--ink-2);
     text-align: left;
+  }
+  .pbr-row.two-pane {
+    grid-template-columns: 1.5fr 1fr;
   }
   .pbr-row h4 {
     font-size: 11.5px;
@@ -1202,7 +1136,7 @@
     .topbar-inner { justify-content: flex-start; }
     .hero-id-row { flex-direction: column; align-items: flex-start; gap: 14px; }
     .hero-avatar { width: 140px; height: 140px; }
-    .work-grid, .work-grid.three-col, .cert-grid, .software-grid, .two-col, .pbr-row {
+    .work-grid, .work-grid.three-col, .cert-grid, .software-grid, .two-col, .pbr-row, .pbr-row.two-pane {
       grid-template-columns: 1fr;
     }
     .facts-strip {
@@ -1219,6 +1153,10 @@
     .cert-row { flex-direction: column; gap: 2px; }
     .research-media { padding: 14px 12px; }
     .research-body { padding: 16px 16px 18px; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { height: auto; padding: 8px 14px; justify-content: center; }
+    .nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; overflow-x: visible; padding: 2px 0; }
   }
   @media (max-width: 420px) {
     .facts-strip { grid-template-columns: 1fr; }
@@ -1306,7 +1244,7 @@
     <div class="exp-block">
       <div class="exp-company-head">
         <img src="assets/logos/lufthansa.svg" alt="Lufthansa Technik Philippines" class="exp-logo">
-        <h3><a href="https://www.lufthansa-technik.com/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
+        <h3><a href="https://www.lufthansa-technik.com/en/lufthansa-technik-philippines" target="_blank" rel="noopener" class="exp-company-link">Lufthansa Technik Philippines <span class="exp-ext">&nearr;</span></a></h3>
       </div>
       <div class="exp-sub mono">On-the-Job Trainee &middot; 420 Hours &middot; Feb 10 to Apr 30, 2026 &middot; Metro Manila</div>
       <div class="exp-items">
@@ -1569,7 +1507,7 @@
     <div class="mono" style="font-size:12px; color:var(--muted); margin-bottom:4px;" id="m-meta"></div>
     <h3 style="font-size:20px; font-weight:600;" id="m-title"></h3>
     <img id="m-img" class="proj-modal-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="">
-    <div class="pbr-row" style="grid-template-columns: 1.5fr 1fr;">
+    <div class="pbr-row two-pane">
       <div><h4>Project Overview</h4><div id="m-desc"></div></div>
       <div><h4>Skills &amp; Scope</h4><div id="m-skills"></div></div>
     </div>
@@ -1590,7 +1528,7 @@
         <a href="#" id="dm-dl-pdf" download target="_blank" rel="noopener" class="flip-link">Download</a>
       </div>
     </div>
-    <div class="flipbook-stage" id="dm-stage" style="cursor:grab; padding:14px;">
+    <div class="flipbook-stage" id="dm-stage" style="cursor:grab; padding:14px 46px;">
       <button type="button" class="flip-nav prev" id="dm-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
       <img id="dm-img" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Document Preview" draggable="false" style="max-height:66vh; transition:opacity 0.15s ease;">
       <button type="button" class="flip-nav next" id="dm-next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
@@ -1672,54 +1610,6 @@
     return `<div class="prop-spin-layer" aria-hidden="true">${items}</div>`;
   }
 
-  function buildWingAnimOverlay(enabled) {
-    if (!enabled) return "";
-    return `
-      <div class="wing-anim-layer" aria-hidden="true">
-        <svg viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="display:block;">
-          <!-- Control linkage lines from yoke column into both wing trailing-edge ailerons -->
-          <polyline class="wing-cable-dash" points="622,226 462,232 462,402 184,376" fill="none" stroke="rgba(226,232,240,0.88)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline class="wing-cable-dash" points="622,226 595,226 595,430 1030,548" fill="none" stroke="rgba(226,232,240,0.88)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="462" cy="232" r="5.5" fill="#0f2942" stroke="#e2e8f0" stroke-width="2"/>
-          <circle cx="622" cy="226" r="6" fill="#0f2942" stroke="#e2e8f0" stroke-width="2"/>
-
-          <!-- Left Wing Outboard Trailing-Edge Aileron (Rear View) -->
-          <g class="wing-aileron-l">
-            <polygon points="108,354 256,406 244,432 96,380" fill="rgba(15,41,66,0.72)" stroke="#e2e8f0" stroke-width="2.5" stroke-linejoin="round"/>
-          </g>
-          <g class="wing-arrow-l">
-            <line x1="176" y1="336" x2="176" y2="398" stroke="#f8fafc" stroke-width="3" stroke-dasharray="4 4"/>
-            <circle cx="176" cy="367" r="4" fill="#38bdf8"/>
-          </g>
-
-          <!-- Right Wing Outboard Trailing-Edge Aileron (Rear View) -->
-          <g class="wing-aileron-r">
-            <polygon points="928,518 1146,574 1134,606 916,548" fill="rgba(15,41,66,0.72)" stroke="#e2e8f0" stroke-width="2.5" stroke-linejoin="round"/>
-          </g>
-          <g class="wing-arrow-r">
-            <line x1="1032" y1="504" x2="1032" y2="594" stroke="#f8fafc" stroke-width="3" stroke-dasharray="4 4"/>
-            <circle cx="1032" cy="548" r="4.5" fill="#38bdf8"/>
-          </g>
-
-          <!-- Clean Rear-View Control Yoke Inset (Top Right Open Wall Space) -->
-          <g transform="translate(1056, 36)">
-            <rect x="0" y="0" width="184" height="148" rx="10" fill="rgba(15,23,42,0.84)" stroke="rgba(226,232,240,0.4)" stroke-width="1.5"/>
-            <text x="92" y="24" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="0.06em">CONTROL YOKE</text>
-            <g transform="translate(92, 86)">
-              <circle cx="0" cy="0" r="10" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
-              <g class="wing-yoke-turn">
-                <!-- Yoke Crossbar & Handles -->
-                <path d="M-46,-26 L-46,8 Q-46,18 -34,18 L34,18 Q46,18 46,8 L46,-26" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M-46,-26 L-46,8 Q-46,18 -34,18 L34,18 Q46,18 46,8 L46,-26" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.25"/>
-                <rect x="-10" y="-8" width="20" height="32" rx="4" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
-                <circle cx="0" cy="6" r="3" fill="#38bdf8"/>
-              </g>
-            </g>
-          </g>
-        </svg>
-      </div>`;
-  }
-
   function createProjectCard(key) {
     const p = projectMap[key];
     const el = document.createElement("article");
@@ -1728,7 +1618,6 @@
       <div class="work-img-wrap">
         <img src="${p.img}" alt="${p.title}" class="${p.contain ? "contain" : ""}" loading="lazy" decoding="async">
         ${buildSpinnerOverlay(p.spinners)}
-        ${buildWingAnimOverlay(p.wingAnim)}
       </div>
       <div class="work-body">
         <div class="work-meta mono"><span>${p.role}</span><span>${p.date}</span></div>
